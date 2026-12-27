@@ -10,7 +10,8 @@ export interface Component {
   /** What it is called inside a sentence: "the website". The name, where it has none. */
   called?: string;
   description?: string;
-  url: string;
+  /** Left out while the row is not live (`enabled: false`): nobody asks it then. */
+  url?: string;
   expect?: number[];
   timeoutMs?: number;
   degradedMs?: number;
@@ -33,7 +34,7 @@ export interface ComponentStatus extends Classified {
   name: string;
   called?: string;
   description?: string;
-  url: string;
+  url?: string;
 }
 
 export interface Status {

@@ -4,9 +4,10 @@ A public page that says whether earnd.life and the waitlist are up, checked on a
 **from GitHub's servers, not Earnd's own box**, with 90 days of history for each and every
 incident written for readers. It lives at https://status.earnd.life/.
 
-It has one row for the website and one for the waitlist, in plain words (2026-12-27): it tells a
-reader what works, not how it is checked, so no status code, no milliseconds and no term of the
-trade stands on it. `content/status-public.test.ts` in the website repository holds that.
+It has one row for the website, one for the waitlist and one for Earnd itself, which reads "Not
+live yet" until it is. All in plain words (2026-12-27): it tells a reader what works, not how it is
+checked, so no status code, no milliseconds and no term of the trade stands on it.
+`content/status-public.test.ts` in the website repository holds that.
 
 Everything in this folder is public the moment it is published, and it is live before the site
 says everything it will. So it names only what earnd.life already shows: a component joins the
@@ -51,7 +52,7 @@ in the public repository is replaced by the next publish: change it here.
 - **Degraded** (the page says "Slow"): it came back, but slower than `degradedMs`, or only on the second attempt.
 - **Down**: no expected status came back in two attempts (a time-out, a refused connection, a
   5xx, a DNS miss).
-- **Disabled**: listed for later, shown as "not live yet", never counted.
+- **Disabled**: listed for later, shown as "Not live yet", never counted. It has no address until it is live.
 - **Uptime** over 90 days is the share of checks that were not down; degraded counts as up,
   because slow is not out. It reads 100% only when no check was down, and is otherwise rounded
   down to two decimals, so it never reads 100% after an outage.
