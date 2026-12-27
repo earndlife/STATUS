@@ -9,8 +9,9 @@
   "components": [
     {
       "id": "website",
-      "name": "earnd.life",
-      "description": "The site: home, topics, research, legal pages.",
+      "name": "Website",
+      "called": "the website",
+      "description": "earnd.life and all its pages.",
       "url": "https://earnd.life/",
       "expect": [200],
       "timeoutMs": 10000,
@@ -18,19 +19,10 @@
       "enabled": true
     },
     {
-      "id": "website-liveness",
-      "name": "earnd.life, liveness probe",
-      "description": "A quick check that the site's server is up and answering.",
-      "url": "https://earnd.life/healthz",
-      "expect": [200],
-      "timeoutMs": 10000,
-      "degradedMs": 2000,
-      "enabled": true
-    },
-    {
       "id": "waitlist",
       "name": "Waitlist",
-      "description": "The service behind the waitlist form: it saves sign-ups and sends the emails.",
+      "called": "the waitlist",
+      "description": "Joining the waitlist, and the emails it sends.",
       "url": "https://dfjzmcrucdvptpkslulb.supabase.co/functions/v1/waitlist",
       "expect": [200],
       "timeoutMs": 15000,

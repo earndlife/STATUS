@@ -8,6 +8,7 @@ import {
   durationText,
   emptyHistory,
   formatUptime,
+  lastAnswer,
   listOf,
   overall,
   overallDetail,
@@ -135,7 +136,8 @@ describe("the page's words", () => {
     expect(describeDay({ checks: 1, up: 1, degraded: 0, down: 0 })).toBe("1 check, up");
     expect(describeDay({ checks: 1, up: 0, degraded: 0, down: 1 })).toBe("1 check, down");
     expect(describeDay({ checks: 6, up: 6, degraded: 0, down: 0 })).toBe("6 checks, all up");
-    expect(describeDay({ checks: 6, up: 3, degraded: 2, down: 1 })).toBe("6 checks: 1 down, 2 degraded");
+    expect(describeDay({ checks: 6, up: 3, degraded: 2, down: 1 })).toBe("6 checks: 1 down, 2 slow");
+    expect(describeDay({ checks: 1, up: 0, degraded: 1, down: 0 })).toBe("1 check, slow");
   });
 
   it("says how long ago a check ran, coarsely", () => {
@@ -164,17 +166,27 @@ describe("the page's words", () => {
     expect(listOf(["a", "b", "c"])).toBe("a, b and c");
   });
 
-  it("names what is not normal in the banner's second line, and leaves the not-yet-live out", () => {
-    const c = (name: string, state: State) => ({ name, state });
-    expect(overallDetail([c("earnd.life", "up"), c("Waitlist", "up"), c("later", "disabled")])).toBe(
-      "Both components answered normally.",
-    );
-    expect(overallDetail([c("a", "up"), c("b", "up"), c("c", "up")])).toBe("All 3 components answered normally.");
-    expect(overallDetail([c("earnd.life", "up")])).toBe("earnd.life answered normally.");
-    expect(overallDetail([c("earnd.life", "degraded"), c("Waitlist", "down"), c("x", "down")])).toBe(
-      "Waitlist and x are down. earnd.life is degraded.",
-    );
+  it("says in a sentence what works and what does not, and leaves the not-yet-live out", () => {
+    const c = (name: string, state: State, called?: string) => ({ name, state, called });
+    const site = (state: State) => c("Website", state, "the website");
+    const list = (state: State) => c("Waitlist", state, "the waitlist");
+    expect(overallDetail([site("up"), list("up"), c("later", "disabled")])).toBe("The website and the waitlist both answered.");
+    expect(overallDetail([site("up"), list("up"), c("Mail", "up")])).toBe("The website, the waitlist and Mail all answered.");
+    expect(overallDetail([site("up")])).toBe("The website answered.");
+    expect(overallDetail([site("degraded"), list("up")])).toBe("The website is slow.");
+    expect(overallDetail([site("degraded"), list("down"), c("Mail", "down")])).toBe("The waitlist and Mail are down. The website is slow.");
     expect(overallDetail([c("later", "disabled")])).toBe("No check has run yet.");
+  });
+
+  it("says how the latest check went in words, never as a code or in milliseconds", () => {
+    const answer = (samples: Sample[]) => lastAnswer(classify(samples, { expect: [200], degradedMs: 3000 }));
+    expect(answer([ok(200, 312)])).toEqual({ label: "Answered in", value: "0.3 s", note: "" });
+    expect(answer([ok(200, 18)])).toEqual({ label: "Answered in", value: "0.1 s", note: "" });
+    expect(answer([ok(200, 3549), ok(200, 3600)])).toEqual({ label: "Answered in", value: "3.5 s", note: "slower than it should be" });
+    expect(answer([dead("timeout"), ok(200, 420)])).toEqual({ label: "Answered in", value: "0.4 s", note: "on the second try" });
+    expect(answer([ok(503, 90), ok(503, 95)])).toEqual({ label: "Last check", value: "An error", note: "" });
+    expect(answer([dead("ECONNREFUSED"), dead("timeout")])).toEqual({ label: "Last check", value: "No answer", note: "it took too long" });
+    expect(answer([dead("ENOTFOUND"), dead("ENOTFOUND")])).toEqual({ label: "Last check", value: "No answer", note: "" });
   });
 });
 

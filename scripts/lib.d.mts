@@ -5,7 +5,10 @@ export type State = "up" | "degraded" | "down" | "disabled";
 
 export interface Component {
   id: string;
+  /** The row's name: "Website". */
   name: string;
+  /** What it is called inside a sentence: "the website". The name, where it has none. */
+  called?: string;
   description?: string;
   url: string;
   expect?: number[];
@@ -28,6 +31,7 @@ export interface Classified {
 export interface ComponentStatus extends Classified {
   id: string;
   name: string;
+  called?: string;
   description?: string;
   url: string;
 }
@@ -77,7 +81,8 @@ export function describeDay(counters: DayCounters | undefined): string;
 export function sinceText(at: string | number | Date, now?: string | number | Date): string | null;
 export function durationText(fromAt: string | number | Date, toAt: string | number | Date): string;
 export function listOf(names: readonly string[]): string;
-export function overallDetail(components: Pick<ComponentStatus, "name" | "state">[]): string;
+export function overallDetail(components: Pick<ComponentStatus, "name" | "called" | "state">[]): string;
+export function lastAnswer(component: Classified): { label: string; value: string; note: string };
 export function parseFrontMatter(text: string): { fields: Record<string, string>; body: string };
 export function parseIncident(slug: string, text: string): { incident: Incident | null; problems: string[] };
 export function sortIncidents(list: Incident[]): Incident[];

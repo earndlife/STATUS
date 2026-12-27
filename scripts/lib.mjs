@@ -123,11 +123,11 @@ export function formatUptime(share) {
   return `${(Math.floor(share * 10_000 + 1e-6) / 100).toFixed(2)}%`;
 }
 
-/** One component's day in words, for the strip: "6 checks, all up", "6 checks: 1 down, 2 degraded". */
+/** One component's day in words, for the strip: "6 checks, all up", "6 checks: 1 down, 2 slow". */
 export function describeDay(counters) {
   if (!counters || !counters.checks) return "No checks";
-  if (counters.checks === 1) return `1 check, ${counters.down ? "down" : counters.degraded ? "degraded" : "up"}`;
-  const problems = [counters.down && `${counters.down} down`, counters.degraded && `${counters.degraded} degraded`].filter(Boolean);
+  if (counters.checks === 1) return `1 check, ${counters.down ? "down" : counters.degraded ? "slow" : "up"}`;
+  const problems = [counters.down && `${counters.down} down`, counters.degraded && `${counters.degraded} slow`].filter(Boolean);
   return `${counters.checks} checks${problems.length ? `: ${problems.join(", ")}` : ", all up"}`;
 }
 
@@ -160,18 +160,40 @@ export function listOf(names) {
   return `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
 }
 
-/** The banner's second line: what is not normal, by name, or that everything answered. */
+/** "the website is down" as a sentence begins: only its first letter changes. */
+const sentence = (text) => `${text.charAt(0).toUpperCase()}${text.slice(1)}`;
+
+/**
+ * The banner's second line: what is not working, by name, or that all of it answered. A component is
+ * named as it is called in a sentence ("the website"), or by its row's name where it has none.
+ */
 export function overallDetail(components) {
   const live = components.filter((c) => c.state !== "disabled");
   if (live.length === 0) return "No check has run yet.";
+  const called = (list) => listOf(list.map((c) => c.called ?? c.name));
   const lines = [];
-  for (const state of ["down", "degraded"]) {
-    const names = live.filter((c) => c.state === state).map((c) => c.name);
-    if (names.length) lines.push(`${listOf(names)} ${names.length === 1 ? "is" : "are"} ${state}.`);
+  for (const [state, word] of [["down", "down"], ["degraded", "slow"]]) {
+    const those = live.filter((c) => c.state === state);
+    if (those.length) lines.push(sentence(`${called(those)} ${those.length === 1 ? "is" : "are"} ${word}.`));
   }
   if (lines.length) return lines.join(" ");
-  if (live.length === 1) return `${live[0].name} answered normally.`;
-  return `${live.length === 2 ? "Both" : `All ${live.length}`} components answered normally.`;
+  return sentence(`${called(live)} ${live.length === 1 ? "" : live.length === 2 ? "both " : "all "}answered.`);
+}
+
+/**
+ * How the latest check went, for a row's second figure: how long the answer took, or that none
+ * came. A reader is told in words what the check knows as a number (status.json keeps both).
+ */
+export function lastAnswer(component) {
+  const { state, httpStatus, latencyMs, error } = component;
+  if (state === "down" || latencyMs == null) {
+    if (httpStatus) return { label: "Last check", value: "An error", note: "" };
+    return { label: "Last check", value: "No answer", note: error === "timeout" ? "it took too long" : "" };
+  }
+  // Tenths of a second, and never "0.0": the quickest answer still took some time.
+  const seconds = (Math.max(100, latencyMs) / 1000).toFixed(1);
+  const note = error === "one attempt failed" ? "on the second try" : error === "slow" ? "slower than it should be" : "";
+  return { label: "Answered in", value: `${seconds} s`, note };
 }
 
 // ── Incidents ──────────────────────────────────────────────────────────────

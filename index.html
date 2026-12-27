@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Status · Earnd</title>
 <meta name="description" content="Whether earnd.life and the Earnd waitlist are up, checked from outside Earnd's own servers, with 90 days of history and every incident.">
-<meta name="theme-color" content="#0B0B0C">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#FBFBF9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0B0C" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Earnd">
 <meta property="og:title" content="Status · Earnd">
@@ -15,25 +16,24 @@
 <link rel="icon" href="assets/favicon.ico" sizes="48x48" type="image/x-icon">
 <link rel="icon" href="assets/icon.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-icon.png" sizes="180x180" type="image/png">
-<link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Before the first paint, as the site's head script does: where no script runs, the header's bar is the card from the start. -->
 <script>document.documentElement.dataset.js = "";</script>
 <style>
   /*
    * The look of earnd.life, carried here rather than loaded from it: this page has to stand when
-   * the site does not, so it asks nothing of earnd.life. The tokens are the site's
-   * (lib/design-tokens.ts, value for value; content/status-page.test.ts holds them), the pieces
-   * are its own (the lockup, the reading title, the numbered sections, the pill family, the
-   * footer's wordmark: the site's stylesheets), and so are the fonts (the variable Manrope and Space
-   * Grotesk, OFL, in assets/fonts with their licences).
+   * the site does not, so it asks nothing of earnd.life. The tokens are the site's, for light and for
+   * dark (lib/design-tokens.ts, value for value; content/status-page.test.ts holds both), the device
+   * chooses between them, and the fonts are the site's too (the variable Inter and Space Grotesk, OFL,
+   * in assets/fonts with their licences).
    */
   @font-face {
-    font-family: "Manrope";
+    font-family: "Inter";
     font-style: normal;
-    font-weight: 200 800;
+    font-weight: 100 900;
     font-display: swap;
-    src: url("assets/fonts/manrope-latin.woff2") format("woff2");
+    src: url("assets/fonts/inter-latin.woff2") format("woff2");
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
   }
 
@@ -46,97 +46,95 @@
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
   }
 
-  /* Registered so they glide: a pill's edge and halo, the wordmark's light, the button's beam (pills.css, chrome.css, fx.css). */
-  @property --pill-lit { syntax: "<number>"; inherits: true; initial-value: 1; }
-  @property --pill-glow { syntax: "<number>"; inherits: true; initial-value: 0; }
-  @property --chrome-sweep-x { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
-  @property --chrome-sweep-on { syntax: "<number>"; inherits: true; initial-value: 0; }
-  @property --fx-beam-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
-  @property --fx-beam-boost { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
-  @property --fx-beam-rest { syntax: "<color>"; inherits: false; initial-value: transparent; }
-
   :root {
-    color-scheme: dark;
-    --font-manrope: "Manrope";
+    color-scheme: light dark;
+    --font-inter: "Inter";
     --font-space-grotesk: "Space Grotesk";
-    --ds-color-background: #0B0B0C;
-    --ds-color-card: #141416;
-    --ds-color-surface-elevated: #1C1C1F;
-    --ds-color-surface-overlay: #26262A;
-    --ds-color-border: rgba(255, 255, 255, 0.12);
-    --ds-color-border-strong: rgba(255, 255, 255, 0.24);
-    --ds-color-text-primary: #FAFAFA;
-    --ds-color-text-secondary: #B4B4B8;
-    --ds-color-text-muted: #7A7A80;
-    --ds-color-on-primary: #0B0B0C;
-    --ds-color-primary: #10B981;
-    --ds-color-primary-dim: #0E9E70;
-    --ds-color-accent-mint: #34D399;
-    --ds-color-accent-lime: #A9D419;
-    --ds-color-success: #2BB765;
-    --ds-color-warning: #E09A12;
-    --ds-color-danger: #F04438;
-    --ds-color-control-wash: rgba(255, 255, 255, 0.09);
-    --ds-color-paper: #F2F2EE;
-    --ds-color-brand-start: #10B981;
-    --ds-color-brand-mid: #34D399;
-    --ds-color-brand-end: #A9D419;
-    --ds-gradient-brand: linear-gradient(90deg, var(--ds-color-brand-start), var(--ds-color-brand-mid), var(--ds-color-brand-end));
-    --ds-color-aurora-emerald: #0E9E70;
-    --ds-color-aurora-blue: #22366E;
-    --ds-color-glow-primary: rgba(16, 185, 129, 0.45);
-    --ds-color-beam-head: #34D399;
-    --ds-color-beam-hot: #A9D419;
-    --ds-color-beam-tail: rgba(16, 185, 129, 0);
-    --ds-grain-opacity-lite: 0.05;
-    --ds-space-2xs: 2px;
-    --ds-space-xs: 4px;
     --ds-space-sm: 10px;
     --ds-space-md: 16px;
     --ds-space-lg: 22px;
-    --ds-space-xl: 28px;
     --ds-space-2xl: 36px;
-    --ds-space-3xl: 48px;
-    --ds-radius-sm: 2px;
-    --ds-radius-lg: 6px;
-    --ds-radius-card: 8px;
-    --ds-radius-control: 4px;
+    --ds-radius-sm: 4px;
+    --ds-radius-card: 16px;
+    --ds-radius-xl: 20px;
+    --ds-radius-control: 999px;
     --ds-radius-pill: 999px;
-    --ds-font-size-xs: 11px;
+    --ds-font-size-xs: 12px;
     --ds-font-size-sm: 13px;
     --ds-font-size-base: 16px;
     --ds-font-size-md: 17px;
     --ds-font-size-lg: 20px;
-    --ds-font-size-xl: 23px;
     --ds-font-size-2xl: 28px;
-    --ds-font-size-3xl: 36px;
-    --ds-font-size-4xl: 44px;
+    --ds-font-size-display: clamp(2rem, 1.35rem + 2.6vw, 3.5rem);
     --ds-line-height-xs: 16px;
     --ds-line-height-sm: 19px;
-    --ds-line-height-base: 24px;
-    --ds-line-height-md: 26px;
-    --ds-line-height-lg: 30px;
-    --ds-line-height-xl: 32px;
-    --ds-line-height-3xl: 42px;
-    --ds-line-height-4xl: 50px;
+    --ds-line-height-base: 25px;
+    --ds-line-height-md: 27px;
+    --ds-line-height-lg: 28px;
+    --ds-line-height-2xl: 34px;
     --ds-font-heading: var(--font-space-grotesk);
-    --ds-font-body: var(--font-manrope);
+    --ds-font-body: var(--font-inter);
     --ds-font-weight-regular: 400;
     --ds-font-weight-medium: 500;
     --ds-font-weight-semibold: 600;
     --ds-font-weight-bold: 700;
-    --ds-motion-fast: 120ms;
+    --ds-motion-fast: 100ms;
     --ds-motion-base: 180ms;
-    --ds-motion-slow: 260ms;
     --ds-motion-reveal: 480ms;
-    --ds-motion-draw: 640ms;
     --ds-ease-standard: cubic-bezier(0.2, 0, 0, 1);
     --ds-ease-entrance: cubic-bezier(0.16, 1, 0.3, 1);
-    --ds-control-height-sm: 40px;
-    --ds-control-padding-sm: 16px;
+    --ds-ease-exit: cubic-bezier(0.5, 0, 0.9, 0.3);
     --ds-icon-button-md: 44px;
+    --ds-layout-container: min(92vw, 96rem);
     --ds-layout-gutter-mobile: 16px;
     --ds-layout-gutter-desktop: 28px;
+    --ds-color-background: #FBFBF9;
+    --ds-color-card: #FFFFFF;
+    --ds-color-surface-elevated: #FFFFFF;
+    --ds-color-surface-overlay: #F0F0EC;
+    --ds-color-border-strong: rgba(18, 18, 20, 0.28);
+    --ds-color-divider: rgba(18, 18, 20, 0.12);
+    --ds-color-text-primary: #0E0E10;
+    --ds-color-text-secondary: #4A4A50;
+    --ds-color-text-muted: #6B6B73;
+    --ds-color-action: #0E0E10;
+    --ds-color-on-action: #FBFBF9;
+    --ds-color-primary: #0A8F62;
+    --ds-color-gold: #B8A26A;
+    --ds-color-success: #3B7D23;
+    --ds-color-warning: #B87503;
+    --ds-color-danger: #C8322B;
+    --ds-color-control-wash: rgba(18, 18, 20, 0.05);
+    --ds-color-mark: #0B0B0C;
+    --ds-color-track: #E7E7E2;
+    --ds-shadow-card: 0 0 0 1px rgba(18, 18, 20, 0.06), 0 1px 2px rgba(18, 18, 20, 0.04), 0 6px 16px -6px rgba(18, 18, 20, 0.08);
+    --ds-shadow-float: 0 0 0 1px rgba(18, 18, 20, 0.05), 0 2px 4px rgba(18, 18, 20, 0.06), 0 12px 28px -8px rgba(18, 18, 20, 0.2);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ds-color-background: #0B0B0C;
+      --ds-color-card: #141416;
+      --ds-color-surface-elevated: #1C1C1F;
+      --ds-color-surface-overlay: #26262A;
+      --ds-color-border-strong: rgba(255, 255, 255, 0.24);
+      --ds-color-divider: rgba(255, 255, 255, 0.12);
+      --ds-color-text-primary: #FAFAFA;
+      --ds-color-text-secondary: #B4B4B8;
+      --ds-color-text-muted: #939399;
+      --ds-color-action: #FAFAFA;
+      --ds-color-on-action: #0B0B0C;
+      --ds-color-primary: #10B981;
+      --ds-color-gold: #D8C48C;
+      --ds-color-success: #7CCB5A;
+      --ds-color-warning: #E09A12;
+      --ds-color-danger: #F04438;
+      --ds-color-control-wash: rgba(255, 255, 255, 0.09);
+      --ds-color-mark: #F2F2EE;
+      --ds-color-track: #2A2A2F;
+      --ds-shadow-card: 0 0 0 1px rgba(255, 255, 255, 0.12);
+      --ds-shadow-float: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 12px 28px -8px rgba(0, 0, 0, 0.8);
+    }
   }
 
   *, *::before, *::after { box-sizing: border-box; }
@@ -152,6 +150,7 @@
     min-width: 320px;
     min-height: 100vh;
     margin: 0;
+    overflow-x: clip;
     color: var(--ds-color-text-primary);
     font-family: var(--ds-font-body), system-ui, sans-serif;
     font-size: var(--ds-font-size-base);
@@ -165,6 +164,7 @@
     margin: 0;
     font-family: var(--ds-font-heading), system-ui, sans-serif;
     font-weight: var(--ds-font-weight-semibold);
+    letter-spacing: -0.015em;
     text-wrap: balance;
   }
 
@@ -173,15 +173,15 @@
   ul, dl, dd { margin: 0; padding: 0; }
   ul { list-style: none; }
 
-  /* One visible focus treatment, the site's. */
+  /* One visible focus treatment, the site's: a gap, then a ring in ink. */
   :where(a, button, [tabindex]):not([tabindex="-1"]):focus-visible {
-    outline: 2px solid var(--ds-color-accent-mint);
+    outline: 2px solid var(--ds-color-text-primary);
     outline-offset: 3px;
   }
 
   ::selection {
-    background: var(--ds-color-primary);
-    color: var(--ds-color-on-primary);
+    background: var(--ds-color-text-primary);
+    color: var(--ds-color-background);
   }
 
   .sr-only {
@@ -202,46 +202,18 @@
     left: var(--ds-space-sm);
     z-index: 100;
     transform: translateY(-200%);
-    padding: var(--ds-space-xs) var(--ds-space-md);
-    border: 1px solid var(--ds-color-border-strong);
+    padding: var(--ds-space-sm) var(--ds-space-lg);
     border-radius: var(--ds-radius-control);
-    background: var(--ds-color-surface-elevated);
-    color: var(--ds-color-text-primary);
+    background: var(--ds-color-action);
+    color: var(--ds-color-on-action);
     font-size: var(--ds-font-size-sm);
     font-weight: var(--ds-font-weight-semibold);
   }
 
   .skip-link:focus-visible { transform: translateY(0); }
 
-  /*
-   * The ground: the aurora's opening frame as the site paints it under its stage, by its own
-   * fitted lights (components/shared/ambient/aurora/backdrop.ts) at half their strength, the
-   * reading pages' quiet. Fixed behind the page, one per screen shape.
-   */
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background-image: radial-gradient(138.2vh 103vh at 18.9% 78.6%,color-mix(in srgb,var(--ds-color-aurora-emerald) 6.7%,transparent),color-mix(in srgb,var(--ds-color-aurora-emerald) 5.6%,transparent),color-mix(in srgb,var(--ds-color-aurora-emerald) 0.4%,transparent),color-mix(in srgb,var(--ds-color-aurora-emerald) 0%,transparent),transparent),radial-gradient(116.5vh 63.6vh at 61.2% -5.1%,color-mix(in srgb,var(--ds-color-aurora-blue) 27.5%,transparent),color-mix(in srgb,var(--ds-color-aurora-blue) 18.6%,transparent),color-mix(in srgb,var(--ds-color-aurora-blue) 4.7%,transparent),color-mix(in srgb,var(--ds-color-aurora-blue) 0.4%,transparent),transparent),radial-gradient(122.5vh 38vh at 62.6% 104.5%,color-mix(in srgb,var(--ds-color-aurora-emerald) 7.3%,transparent),color-mix(in srgb,var(--ds-color-aurora-emerald) 4.9%,transparent),color-mix(in srgb,var(--ds-color-aurora-emerald) 1.3%,transparent),color-mix(in srgb,var(--ds-color-aurora-emerald) 0.1%,transparent),transparent),radial-gradient(96vh 97.2vh at 95.6% 24.9%,color-mix(in srgb,color-mix(in srgb,var(--ds-color-aurora-blue) 28%,var(--ds-color-aurora-emerald)) 13.3%,transparent),color-mix(in srgb,color-mix(in srgb,var(--ds-color-aurora-blue) 28%,var(--ds-color-aurora-emerald)) 10.1%,transparent),color-mix(in srgb,color-mix(in srgb,var(--ds-color-aurora-blue) 28%,var(--ds-color-aurora-emerald)) 1.4%,transparent),color-mix(in srgb,color-mix(in srgb,var(--ds-color-aurora-blue) 28%,var(--ds-color-aurora-emerald)) 0%,transparent),transparent),radial-gradient(200.6vh 116.6vh at -20.2% 93%,color-mix(in srgb,var(--ds-color-aurora-emerald) 14.1%,transparent),color-mix(in srgb,var(--ds-color-aurora-emerald) 10.4%,transparent),color-mix(in srgb,var(--ds-color-aurora-emerald) 1.8%,transparent),color-mix(in srgb,var(--ds-color-aurora-emerald) 0%,transparent),transparent);
-  }
-
-  @media (orientation: portrait) {
-    body::before { background-image: radial-gradient(86.5vh 79.2vh at 16.8% 84.6%,color-mix(in srgb,var(--ds-color-aurora-emerald) 15.7%,transparent),color-mix(in srgb,var(--ds-color-aurora-emerald) 10.9%,transparent),color-mix(in srgb,var(--ds-color-aurora-emerald) 2.5%,transparent),color-mix(in srgb,var(--ds-color-aurora-emerald) 0.1%,transparent),transparent),radial-gradient(72.5vh 32.7vh at 56% 0.6%,color-mix(in srgb,var(--ds-color-aurora-blue) 24.9%,transparent),color-mix(in srgb,var(--ds-color-aurora-blue) 16.8%,transparent),color-mix(in srgb,var(--ds-color-aurora-blue) 4.3%,transparent),color-mix(in srgb,var(--ds-color-aurora-blue) 0.4%,transparent),transparent),radial-gradient(98.8vh 99.1vh at 115.7% 9.9%,color-mix(in srgb,color-mix(in srgb,var(--ds-color-aurora-blue) 36%,var(--ds-color-aurora-emerald)) 15.1%,transparent),color-mix(in srgb,color-mix(in srgb,var(--ds-color-aurora-blue) 36%,var(--ds-color-aurora-emerald)) 12.6%,transparent),color-mix(in srgb,color-mix(in srgb,var(--ds-color-aurora-blue) 36%,var(--ds-color-aurora-emerald)) 0.9%,transparent),color-mix(in srgb,color-mix(in srgb,var(--ds-color-aurora-blue) 36%,var(--ds-color-aurora-emerald)) 0%,transparent),transparent),radial-gradient(300vh 38.4vh at -7.9% 118.4%,color-mix(in srgb,var(--ds-color-aurora-emerald) 22.3%,transparent),color-mix(in srgb,var(--ds-color-aurora-emerald) 13.5%,transparent),color-mix(in srgb,var(--ds-color-aurora-emerald) 4.9%,transparent),color-mix(in srgb,var(--ds-color-aurora-emerald) 1.2%,transparent),transparent); }
-  }
-
-  @media (pointer: coarse) and (orientation: portrait) {
-    body::before { background-image: radial-gradient(66.3vh 61.5vh at 37.6% 85%,color-mix(in srgb,var(--ds-color-aurora-emerald) 16.1%,transparent),color-mix(in srgb,var(--ds-color-aurora-emerald) 11.4%,transparent),color-mix(in srgb,var(--ds-color-aurora-emerald) 2.4%,transparent),color-mix(in srgb,var(--ds-color-aurora-emerald) 0.1%,transparent),transparent),radial-gradient(111.9vh 45.6vh at 126.9% 6.3%,color-mix(in srgb,color-mix(in srgb,var(--ds-color-aurora-blue) 24%,var(--ds-color-aurora-emerald)) 8.9%,transparent),color-mix(in srgb,color-mix(in srgb,var(--ds-color-aurora-blue) 24%,var(--ds-color-aurora-emerald)) 7.4%,transparent),color-mix(in srgb,color-mix(in srgb,var(--ds-color-aurora-blue) 24%,var(--ds-color-aurora-emerald)) 0.5%,transparent),color-mix(in srgb,color-mix(in srgb,var(--ds-color-aurora-blue) 24%,var(--ds-color-aurora-emerald)) 0%,transparent),transparent),radial-gradient(29.5vh 87.4vh at 85.8% 142.4%,color-mix(in srgb,var(--ds-color-aurora-emerald) 27.2%,transparent),color-mix(in srgb,var(--ds-color-aurora-emerald) 16.5%,transparent),color-mix(in srgb,var(--ds-color-aurora-emerald) 5.9%,transparent),color-mix(in srgb,var(--ds-color-aurora-emerald) 1.5%,transparent),transparent),radial-gradient(52.5vh 43.2vh at 119.4% 22%,color-mix(in srgb,color-mix(in srgb,var(--ds-color-aurora-blue) 25%,var(--ds-color-aurora-emerald)) 9.3%,transparent),color-mix(in srgb,color-mix(in srgb,var(--ds-color-aurora-blue) 25%,var(--ds-color-aurora-emerald)) 6.6%,transparent),color-mix(in srgb,color-mix(in srgb,var(--ds-color-aurora-blue) 25%,var(--ds-color-aurora-emerald)) 1.4%,transparent),color-mix(in srgb,color-mix(in srgb,var(--ds-color-aurora-blue) 25%,var(--ds-color-aurora-emerald)) 0%,transparent),transparent); }
-  }
-
-  @media (pointer: coarse) and (orientation: landscape) {
-    body::before { background-image: radial-gradient(107vh 101.3vh at 28.9% 83.4%,color-mix(in srgb,var(--ds-color-aurora-emerald) 11.8%,transparent),color-mix(in srgb,var(--ds-color-aurora-emerald) 9%,transparent),color-mix(in srgb,var(--ds-color-aurora-emerald) 1.3%,transparent),color-mix(in srgb,var(--ds-color-aurora-emerald) 0%,transparent),transparent),radial-gradient(73.6vh 118.4vh at 94.3% 21.2%,color-mix(in srgb,color-mix(in srgb,var(--ds-color-aurora-blue) 25%,var(--ds-color-aurora-emerald)) 12.6%,transparent),color-mix(in srgb,color-mix(in srgb,var(--ds-color-aurora-blue) 25%,var(--ds-color-aurora-emerald)) 9.6%,transparent),color-mix(in srgb,color-mix(in srgb,var(--ds-color-aurora-blue) 25%,var(--ds-color-aurora-emerald)) 1.4%,transparent),color-mix(in srgb,color-mix(in srgb,var(--ds-color-aurora-blue) 25%,var(--ds-color-aurora-emerald)) 0%,transparent),transparent),radial-gradient(115.8vh 77.6vh at -33.1% 91.9%,color-mix(in srgb,var(--ds-color-aurora-emerald) 37.9%,transparent),color-mix(in srgb,var(--ds-color-aurora-emerald) 22.9%,transparent),color-mix(in srgb,var(--ds-color-aurora-emerald) 8.3%,transparent),color-mix(in srgb,var(--ds-color-aurora-emerald) 2.1%,transparent),transparent),radial-gradient(41vh 49.6vh at 66.1% -0.7%,color-mix(in srgb,color-mix(in srgb,var(--ds-color-aurora-blue) 18%,var(--ds-color-aurora-emerald)) 3.6%,transparent),color-mix(in srgb,color-mix(in srgb,var(--ds-color-aurora-blue) 18%,var(--ds-color-aurora-emerald)) 2.6%,transparent),color-mix(in srgb,color-mix(in srgb,var(--ds-color-aurora-blue) 18%,var(--ds-color-aurora-emerald)) 0.5%,transparent),color-mix(in srgb,color-mix(in srgb,var(--ds-color-aurora-blue) 18%,var(--ds-color-aurora-emerald)) 0%,transparent),transparent); }
-  }
-
   .container {
     width: 100%;
-    max-width: 64rem;
     margin-inline: auto;
     padding-inline: var(--ds-layout-gutter-mobile);
   }
@@ -250,24 +222,26 @@
     .container { padding-inline: var(--ds-layout-gutter-desktop); }
   }
 
-  /* Under the fixed header, as the site's pages start (pt-20: the header's 16 px and its 64 px bar). */
-  main { flex: 1; padding-top: 80px; }
+  /* The site's own frame. */
+  @media (min-width: 64rem) {
+    .container { max-width: var(--ds-layout-container); }
+  }
+
+  /* Under the fixed header: its 12 px and its 64 px bar. */
+  main { flex: 1; padding-top: 76px; }
 
   /*
-   * ── The header: the site's floating bar (the site's Nav and chrome.css) ──────────────────
-   * Fixed over the page and clear at rest, it condenses into the outlined card once the page has
-   * moved 24 px (from the start without a script). The lockup and the button lead to earnd.life,
-   * the button in a new tab, so this page stays open. While motion plays it steps up out of the
-   * way as the page moves down and comes back the moment it moves up (the script at the foot of
-   * the page), and stays near the top of the page, while a mouse rests along the top edge of the
-   * window and while keyboard focus is inside it.
+   * The header: clear at the top of the page, with the way to the site floating at its right; once the page has moved
+   * 24 px it gathers into one floating white capsule (from the start without a script). Both links open earnd.life in
+   * a new tab, so this page stays open. While motion plays it steps up out of the way as the page moves down and comes
+   * back the moment it moves up (the script at the foot of the page).
    */
   .chrome-header {
     position: fixed;
     inset-inline: 0;
     top: 0;
     z-index: 50;
-    padding: var(--ds-space-md) var(--ds-space-md) 0;
+    padding: 12px 6px 0; /* with the bar's own 10: the page's edge, 16 */
   }
 
   .chrome-bar {
@@ -275,42 +249,38 @@
     align-items: center;
     justify-content: space-between;
     width: 100%;
-    max-width: 64rem;
     height: 64px;
     margin-inline: auto;
-    padding-inline: var(--ds-space-md);
-    border: 1px solid transparent;
-    border-radius: var(--ds-radius-card);
+    padding-inline: 10px;
+    border-radius: var(--ds-radius-control);
   }
 
   .chrome-header[data-scrolled] .chrome-bar,
   html:not([data-js]) .chrome-bar {
-    border-color: var(--ds-color-border);
+    padding-left: 20px;
     background: var(--ds-color-surface-elevated);
+    box-shadow: var(--ds-shadow-float);
   }
 
-  /* Under 360 px the bar's padding tightens, as the site's does. */
-  @media (max-width: 359.98px) {
-    .chrome-bar { padding-inline: var(--ds-space-sm); }
+  /* At rest its two ends stand on the page's, 28 in from here up. */
+  @media (min-width: 48rem) {
+    .chrome-header { padding-inline: 8px; }
+    .chrome-bar { padding-inline: 20px; }
+    .chrome-header[data-scrolled] .chrome-bar,
+    html:not([data-js]) .chrome-bar { padding-inline: 20px 10px; }
   }
 
-  /*
-   * The lockup (the site's chrome.css, .chrome-logo): the mark's box set before the file arrives.
-   * In the bar it takes the sizes of the site's header: 28 px at a 412 px window down to 18.6 px
-   * at 360 px, and 21 px at 640 px, back at 28 px by 700 px.
-   */
+  @media (min-width: 64rem) {
+    .chrome-bar { max-width: calc(var(--ds-layout-container) - 16px); }
+  }
+
+  /* The lockup (the site's chrome.css, .chrome-logo): the mark's box set before the file arrives. */
   .chrome-logo {
     display: inline-flex;
     flex: none;
     align-items: center;
-    font-size: var(--ds-font-size-2xl);
+    font-size: 25px;
     line-height: 1;
-  }
-
-  .chrome-header .chrome-logo { font-size: clamp(18.6px, calc(18.27vw - 47.3px), var(--ds-font-size-2xl)); }
-
-  @media (min-width: 40rem) {
-    .chrome-header .chrome-logo { font-size: clamp(21px, calc(11.667vw - 53.67px), var(--ds-font-size-2xl)); }
   }
 
   .chrome-logo-mark {
@@ -329,110 +299,41 @@
     font-weight: var(--ds-font-weight-bold);
     letter-spacing: -0.01em;
     white-space: nowrap;
-    color: var(--ds-color-paper);
+    color: var(--ds-color-mark);
   }
 
-  /*
-   * The way to the site, in the look of the site's call to action (its header's "Join the
-   * waitlist"): the primary button at its small size, 11 px words on a phone. A sheen crosses it
-   * under the pointer and on keyboard focus (fx-shine, the ::after), and for a mouse or a trackpad
-   * a beam orbits it on a ring of its own, a hairline of the bar between them (fx-beam, the
-   * ::before), resting while the page moves, while the header is away and when the visitor is idle;
-   * still, the ring is a mint edge along its top. It leans toward a mouse nearby (the script at the
-   * foot of the page), and its arrow says it leaves for the site.
-   */
+  /* The way to the site: a white capsule that floats; inside the gathered bar it lies on a quiet ground. */
   .chrome-cta {
-    position: relative;
-    isolation: isolate;
     display: inline-flex;
     flex: none;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    height: var(--ds-control-height-sm);
-    padding-inline: var(--ds-control-padding-sm);
+    gap: 6px;
+    height: var(--ds-icon-button-md);
+    padding-inline: 18px 14px;
     border-radius: var(--ds-radius-control);
-    background: var(--ds-color-primary);
-    color: var(--ds-color-on-primary);
-    font-size: var(--ds-font-size-sm);
-    line-height: var(--ds-line-height-sm);
+    background: var(--ds-color-surface-elevated);
+    box-shadow: var(--ds-shadow-float);
+    font-size: 14px;
     font-weight: var(--ds-font-weight-semibold);
     white-space: nowrap;
   }
 
-  .chrome-cta:hover { background: var(--ds-color-primary-dim); }
-
-  .chrome-cta svg {
-    flex: none;
-    width: 16px;
-    height: 16px;
+  .chrome-header[data-scrolled] .chrome-cta,
+  html:not([data-js]) .chrome-cta {
+    background: var(--ds-color-surface-overlay);
+    box-shadow: none;
   }
 
-  .chrome-cta::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-    pointer-events: none;
-    background: linear-gradient(115deg, transparent 38%, color-mix(in srgb, var(--ds-color-text-primary) 32%, transparent) 50%, transparent 62%) 100% 0 / 300% 100% no-repeat;
-  }
+  .chrome-cta:hover { background: var(--ds-color-surface-overlay); }
+  .chrome-cta svg { flex: none; width: 18px; height: 18px; }
 
-  @media (max-width: 39.99rem) {
-    .chrome-cta {
-      font-size: var(--ds-font-size-xs);
-      line-height: var(--ds-line-height-xs);
-    }
-
-    .chrome-cta svg { width: 14px; height: 14px; }
-  }
-
-  @media (max-width: 359.98px) {
-    .chrome-cta { padding-inline: var(--ds-space-sm); }
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .chrome-cta::before {
-      --fx-beam-rest: var(--ds-color-beam-tail);
-      --fx-beam-ring: conic-gradient(
-        from calc(var(--fx-beam-angle) + var(--fx-beam-boost)),
-        var(--fx-beam-rest) 0deg 240deg,
-        var(--ds-color-beam-hot) 345.6deg,
-        var(--ds-color-beam-head) 357deg,
-        var(--fx-beam-rest)
-      );
-
-      content: "";
-      position: absolute;
-      inset: -3.5px;
-      z-index: -1;
-      padding: 1.5px;
-      border-radius: inherit;
-      pointer-events: none;
-      background: linear-gradient(90deg, transparent, var(--ds-color-beam-head) 25% 75%, transparent) top / 100% 1.5px no-repeat;
-      /* The padding ring only: the whole box, minus its content box. */
-      -webkit-mask:
-        linear-gradient(var(--ds-color-background) 0 0) content-box,
-        linear-gradient(var(--ds-color-background) 0 0);
-      -webkit-mask-composite: xor;
-      mask:
-        linear-gradient(var(--ds-color-background) 0 0) content-box exclude,
-        linear-gradient(var(--ds-color-background) 0 0);
-    }
-  }
-
-  /*
-   * Back to the top (the site's ScrollToTop): a round control in the bottom corner once the page
-   * is most of a screen down, ringed by how far down the page is in the brand gradient
-   * (--chrome-progress, 0 to 1, written while motion plays; unset, the ring is empty).
-   */
+  /* Back to the top: a round button that floats, once the page is most of a screen down. */
   .chrome-top-wrap {
     position: fixed;
-    right: var(--ds-space-lg);
-    bottom: var(--ds-space-lg);
+    right: var(--ds-space-md);
+    bottom: var(--ds-space-md);
     z-index: 50;
-    width: var(--ds-icon-button-md);
-    height: var(--ds-icon-button-md);
     opacity: 0;
     translate: 0 var(--ds-space-sm);
     pointer-events: none;
@@ -445,331 +346,268 @@
   }
 
   .chrome-top {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: 100%;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
     margin: 0;
     padding: 0;
-    border: 1px solid var(--ds-color-border);
+    border: 0;
     border-radius: var(--ds-radius-pill);
     background: var(--ds-color-surface-elevated);
+    box-shadow: var(--ds-shadow-float);
     color: var(--ds-color-text-primary);
     cursor: pointer;
   }
 
-  .chrome-top:hover {
-    border-color: var(--ds-color-border-strong);
-    background: var(--ds-color-surface-overlay);
-  }
+  .chrome-top:hover { background: var(--ds-color-surface-overlay); }
+  .chrome-top svg { width: 22px; height: 22px; }
 
-  .chrome-top:disabled {
-    pointer-events: none;
-    opacity: 0.5;
-  }
-
-  .chrome-top svg {
-    width: 20px;
-    height: 20px;
-  }
-
-  .chrome-top-ring {
-    position: absolute;
-    inset: -3px;
-    border-radius: var(--ds-radius-pill);
-    pointer-events: none;
-    background: conic-gradient(
-      var(--ds-color-brand-start) 0deg,
-      var(--ds-color-brand-mid) calc(var(--chrome-progress, 0) * 180deg),
-      var(--ds-color-brand-end) calc(var(--chrome-progress, 0) * 360deg),
-      transparent calc(var(--chrome-progress, 0) * 360deg)
-    );
-    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), var(--ds-color-background) calc(100% - 2px));
-    mask: radial-gradient(farthest-side, transparent calc(100% - 2px), var(--ds-color-background) calc(100% - 2px));
-  }
-
-  /* ── The heading: a reading page's title in the brand gradient ─────────── */
-  /* Below the header as the site's reading pages are (their section's 48 px, 96 px from 768 px). */
-  .page-head { padding-top: var(--ds-space-3xl); }
-
-  @media (min-width: 48rem) {
-    .page-head { padding-top: calc(var(--ds-space-3xl) * 2); }
-  }
-
-  .reading-title {
-    font-size: var(--ds-font-size-3xl);
-    line-height: var(--ds-line-height-3xl);
-    font-weight: var(--ds-font-weight-bold);
-  }
-
-  @media (min-width: 48rem) {
-    .reading-title {
-      font-size: var(--ds-font-size-4xl);
-      line-height: var(--ds-line-height-4xl);
-    }
-  }
-
-  /* fx-gradient-sweep (the site's fx.css): the brand gradient clipped to the words, a band of light crossing once. */
-  .fx-gradient-sweep {
-    background-image:
-      linear-gradient(100deg, transparent 38%, var(--ds-color-text-primary) 50%, transparent 62%),
-      var(--ds-gradient-brand);
-    background-size: 300% 100%, 100% 100%;
-    background-position: 100% 0, 0 0;
-    background-repeat: no-repeat;
-    -webkit-background-clip: text;
-    background-clip: text;
-  }
-
-  @supports (background-clip: text) or (-webkit-background-clip: text) {
-    .fx-gradient-sweep { -webkit-text-fill-color: transparent; }
-
-    .fx-gradient-sweep::selection {
-      background-color: var(--ds-color-glow-primary);
-      color: var(--ds-color-text-primary);
-      -webkit-text-fill-color: var(--ds-color-text-primary);
-    }
-  }
-
-  .caption {
-    font-size: var(--ds-font-size-sm);
-    line-height: var(--ds-line-height-sm);
-  }
-
-  .muted { color: var(--ds-color-text-muted); }
-  .page-head .caption { margin-top: var(--ds-space-sm); }
-
-  /* ── The banner: the one panel that matters, its corners ticked in its state ── */
-  .overall {
-    --tone: var(--ds-color-text-muted);
+  /* The head: the page's name, small, then the one thing it is there to say, large. The threads stand in the empty room at the right. */
+  .page-head {
     position: relative;
-    display: flex;
-    align-items: flex-start;
-    gap: var(--ds-space-md);
-    margin-top: var(--ds-space-2xl);
-    padding: var(--ds-space-lg);
-    border: 1px solid var(--ds-color-border);
-    border-radius: var(--ds-radius-card);
-    background: var(--ds-color-card);
+    padding-block: 40px 56px;
   }
 
+  .page-title {
+    font-family: var(--ds-font-body), system-ui, sans-serif;
+    font-size: var(--ds-font-size-md);
+    line-height: var(--ds-line-height-md);
+    letter-spacing: 0;
+    color: var(--ds-color-text-muted);
+  }
+
+  .overall { --tone: var(--ds-color-text-muted); position: relative; }
   .overall[data-state="up"] { --tone: var(--ds-color-success); }
   .overall[data-state="degraded"] { --tone: var(--ds-color-warning); }
   .overall[data-state="down"] { --tone: var(--ds-color-danger); }
 
-  /* Registration ticks (the site's globals.css, .ins-tick). */
-  .ins-tick {
-    position: absolute;
-    width: 12px;
-    height: 12px;
-    border: 0 solid var(--tone);
-    pointer-events: none;
-  }
-
-  .ins-tick-tl {
-    top: -1px;
-    left: -1px;
-    border-top-width: 2px;
-    border-left-width: 2px;
-    border-top-left-radius: var(--ds-radius-card);
-  }
-
-  .ins-tick-br {
-    right: -1px;
-    bottom: -1px;
-    border-right-width: 2px;
-    border-bottom-width: 2px;
-    border-bottom-right-radius: var(--ds-radius-card);
-  }
-
-  .overall-light {
-    position: relative;
-    flex: none;
-    width: 12px;
-    height: 12px;
-    margin-top: 10px;
-    border-radius: var(--ds-radius-pill);
-    background: var(--tone);
-    box-shadow:
-      0 0 0 4px color-mix(in oklab, var(--tone) 18%, transparent),
-      0 0 16px 2px color-mix(in oklab, var(--tone) 70%, transparent);
-  }
-
-  .overall-light::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: var(--tone);
-    opacity: 0;
-  }
-
   .overall-title {
-    font-size: var(--ds-font-size-xl);
-    line-height: var(--ds-line-height-xl);
-    color: var(--ds-color-text-primary);
+    margin-top: 10px;
+    font-size: var(--ds-font-size-display);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
   }
 
-  .overall-detail {
-    margin-top: var(--ds-space-2xs);
-    color: var(--ds-color-text-secondary);
-  }
-
-  /* ── Sections: a hairline, a mint number, a title (components/topics/reading/ReadingSection.tsx) ── */
-  .sec {
-    position: relative;
-    margin-top: var(--ds-space-3xl);
-    padding-top: var(--ds-space-lg);
-  }
-
-  .ins-rule {
-    position: absolute;
-    inset-inline: 0;
-    top: 0;
-    height: 1px;
-    background: var(--ds-color-border);
-    transform-origin: left center;
-  }
-
-  .sec-title {
+  .overall-line {
     display: flex;
     align-items: baseline;
     gap: 12px;
-    margin-bottom: var(--ds-space-md);
-    font-size: var(--ds-font-size-lg);
-    line-height: var(--ds-line-height-lg);
-    color: var(--ds-color-text-primary);
+    margin-top: 16px;
+    font-size: var(--ds-font-size-md);
+    line-height: var(--ds-line-height-md);
+    color: var(--ds-color-text-secondary);
   }
 
-  .ins-label {
-    font-family: var(--ds-font-heading), system-ui, sans-serif;
-    font-size: var(--ds-font-size-xs);
-    line-height: var(--ds-line-height-xs);
-    font-weight: var(--ds-font-weight-semibold);
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-  }
-
-  .ins-mono::before { content: attr(data-mono); }
-
-  .sec-num {
+  .overall-light {
     flex: none;
-    font-variant-numeric: tabular-nums;
-    color: var(--ds-color-accent-mint);
+    width: 12px;
+    height: 12px;
+    border-radius: var(--ds-radius-pill);
+    background: var(--tone);
   }
 
-  .ins-figure {
-    font-family: var(--ds-font-heading), system-ui, sans-serif;
-    font-weight: var(--ds-font-weight-bold);
-    font-variant-numeric: tabular-nums;
-    letter-spacing: -0.02em;
+  .checked {
+    margin-top: 6px;
+    padding-left: 24px;
+    font-size: var(--ds-font-size-sm);
+    line-height: var(--ds-line-height-sm);
+    color: var(--ds-color-text-muted);
+  }
+
+  /* Behind whatever stands near them, and never past the page's edge. The stills lie on white and on black, and the blend leaves only the threads: no square of a ground a shade beside the page's. */
+  .threads {
+    mix-blend-mode: multiply;
+    position: absolute;
+    top: -8px;
+    right: calc(-1 * var(--ds-layout-gutter-mobile));
+    z-index: -1;
+    width: 216px;
+    height: 216px;
+    pointer-events: none;
+  }
+
+  .threads img { display: block; width: 100%; height: 100%; }
+
+  @media (prefers-color-scheme: dark) {
+    .threads { mix-blend-mode: screen; }
+  }
+
+  @media (min-width: 48rem) {
+    .page-head { padding-block: 88px 104px; }
+
+    .threads { top: -30px; right: 0; width: 380px; height: 380px; }
+  }
+
+  @media (min-width: 80rem) {
+    .threads { top: -44px; right: 40px; width: 400px; height: 400px; }
+  }
+
+  /* On a phone the room over the words is theirs. */
+  @media (max-width: 47.99rem) {
+    .page-head { padding-top: 176px; }
+  }
+
+  .sec { margin-top: 72px; }
+  .page-head + .now + .sec, html:not([data-js]) .how { margin-top: 0; }
+
+  .sec-title {
+    margin-bottom: 20px;
+    font-size: var(--ds-font-size-2xl);
+    line-height: var(--ds-line-height-2xl);
+  }
+
+  @media (min-width: 48rem) {
+    .sec { margin-top: 88px; }
   }
 
   .empty { color: var(--ds-color-text-secondary); }
 
-  /* ── Components ───────────────────────────────────────────────────────── */
-  .components, .incidents, .now { display: grid; gap: 12px; }
-  .now { margin-top: 12px; }
-  .now[hidden] { display: none; }
+  /* Without a script there is nothing to say yet, so the page says that and how it works. */
+  .no-script { margin-top: 10px; max-width: 22rem; font-size: var(--ds-font-size-lg); line-height: var(--ds-line-height-lg); }
+  html:not([data-js]) :is(.overall, .results) { display: none; }
 
-  .component, .incident {
-    position: relative;
-    padding: 18px;
-    border: 1px solid var(--ds-color-border);
-    border-radius: var(--ds-radius-card);
+  /* A white card that holds rows, a dashed rule between them. */
+  .panel {
+    border-radius: var(--ds-radius-xl);
     background: var(--ds-color-card);
+    box-shadow: var(--ds-shadow-card);
+    padding-inline: 20px;
   }
 
-  .component { padding-bottom: 14px; }
+  .panel > * { padding-block: 24px; }
+  .panel > * + * { background: repeating-linear-gradient(90deg, var(--ds-color-divider) 0 2px, transparent 2px 4px) top / 100% 1px no-repeat; }
+
+  @media (min-width: 48rem) {
+    .panel { padding-inline: 32px; }
+    .panel > * { padding-block: 30px; }
+  }
+
+  .now { margin-bottom: 72px; }
+  .now[hidden] { display: none; }
 
   .component-head, .incident-head {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 12px;
+    gap: 16px;
   }
 
   .component-name, .incident-title {
+    font-family: var(--ds-font-body), system-ui, sans-serif;
     font-size: var(--ds-font-size-md);
     line-height: var(--ds-line-height-md);
-    color: var(--ds-color-text-primary);
+    letter-spacing: 0;
   }
 
   .component-desc, .incident-when {
     margin-top: 2px;
-    font-size: var(--ds-font-size-sm);
-    line-height: var(--ds-line-height-sm);
+    font-size: 14px;
+    line-height: 20px;
     color: var(--ds-color-text-secondary);
   }
 
-  .figures {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px 36px;
-    margin-top: var(--ds-space-md);
+  /* The state: a dot in its colour, the word in ink. */
+  .state {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    line-height: var(--ds-line-height-md);
+    font-weight: var(--ds-font-weight-semibold);
+    white-space: nowrap;
   }
 
-  .figure dt { color: var(--ds-color-text-secondary); }
+  .state::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: var(--ds-radius-pill);
+    background: var(--tone, var(--ds-color-text-muted));
+  }
 
-  .figure dd { display: inline; }
+  .state-success { --tone: var(--ds-color-success); }
+  .state-warning { --tone: var(--ds-color-warning); }
+  .state-danger { --tone: var(--ds-color-danger); }
+  .state-brand { --tone: var(--ds-color-primary); }
+  .state-neutral { color: var(--ds-color-text-secondary); }
 
-  .figure .ins-figure {
-    font-size: var(--ds-font-size-lg);
-    line-height: var(--ds-line-height-lg);
-    color: var(--ds-color-text-primary);
+  .figures {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 9.5rem));
+    column-gap: 14px;
+    margin-top: 20px;
+  }
+
+  .figure dt {
+    font-size: var(--ds-font-size-sm);
+    line-height: var(--ds-line-height-sm);
+    color: var(--ds-color-text-muted);
+  }
+
+  .figure-value {
+    font-family: var(--ds-font-heading), system-ui, sans-serif;
+    font-size: var(--ds-font-size-2xl);
+    line-height: var(--ds-line-height-2xl);
+    font-weight: var(--ds-font-weight-medium);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.025em;
   }
 
   .figure-note {
-    margin-left: 6px;
     font-size: var(--ds-font-size-sm);
-    color: var(--ds-color-text-secondary);
+    line-height: var(--ds-line-height-sm);
+    color: var(--ds-color-text-muted);
   }
 
-  /* The 90-day strip: a bar a day (UTC), its colour the worst thing that day held. Phones show the last 30, tablets 60. */
+  /*
+   * The 90 days: a fine bar a day (UTC). A good day is ink; a slow one and one with a break stand out in their colour,
+   * and are wider and taller, so they are told apart without the colour. Phones show the last 30, tablets 60.
+   */
   .strip {
     display: flex;
-    gap: 3px;
-    height: 34px;
-    margin-top: var(--ds-space-md);
+    height: 40px;
+    margin-top: 22px;
     border-radius: var(--ds-radius-sm);
   }
 
-  .strip:focus-visible { outline-offset: 5px; }
+  .strip:focus-visible { outline-offset: 6px; }
 
   .bar {
+    display: flex;
     flex: 1 1 0;
+    align-items: flex-end;
+    justify-content: center;
     min-width: 0;
-    border-radius: var(--ds-radius-sm);
-    background: var(--ds-color-control-wash);
-    transform-origin: center bottom;
   }
 
-  .bar[data-state="up"] { background: var(--ds-color-success); }
-  .bar[data-state="degraded"] { background: var(--ds-color-warning); }
-  .bar[data-state="down"] { background: var(--ds-color-danger); }
-
-  .bar.is-active {
-    box-shadow:
-      0 0 0 2px var(--ds-color-card),
-      0 0 0 3px var(--ds-color-text-primary);
+  .bar::before {
+    content: "";
+    width: 3px;
+    height: 26px;
+    border-radius: var(--ds-radius-pill);
+    background: var(--ds-color-track);
   }
+
+  .bar[data-state="up"]::before { background: var(--ds-color-text-primary); }
+  .bar[data-state="degraded"]::before { width: 5px; height: 33px; background: var(--ds-color-warning); }
+  .bar[data-state="down"]::before { width: 5px; height: 40px; background: var(--ds-color-danger); }
+  .bar.is-active::before { width: 6px; height: 40px; }
 
   .strip-foot {
     display: flex;
     justify-content: space-between;
     gap: 12px;
-    margin-top: 8px;
+    margin-top: 10px;
     font-size: var(--ds-font-size-xs);
     line-height: var(--ds-line-height-xs);
-    color: var(--ds-color-text-secondary);
+    color: var(--ds-color-text-muted);
   }
 
   .ago-60, .ago-30 { display: none; }
 
   @media (max-width: 47.99rem) {
-    .strip { gap: 2px; }
     .bar:nth-child(-n+30) { display: none; }
     .ago-90 { display: none; }
     .ago-60 { display: inline; }
@@ -781,17 +619,43 @@
     .ago-30 { display: inline; }
   }
 
+  /*
+   * From a laptop up a row reads across the card: what it is and its figures, the days (or what happened), its state.
+   * Both lists stand on the same three columns.
+   */
+  @media (min-width: 64rem) {
+    .component, .incident {
+      display: grid;
+      grid-template-columns: minmax(0, 24rem) minmax(0, 1fr) 7.5rem;
+      column-gap: 3.5rem;
+    }
+
+    .component-head, .incident-head { display: contents; }
+    .panel .state { grid-column: 3; grid-row: 1; align-self: start; justify-self: end; }
+    .figures { grid-template-columns: 1fr; row-gap: 14px; }
+    .figure dd { display: inline; }
+    .figure .figure-note { margin-left: 7px; }
+    .figures, .incident-when, .incident-tags { grid-column: 1; }
+    .days { grid-column: 2; grid-row: 1 / span 2; align-self: end; }
+    .strip { height: 56px; margin-top: 0; }
+    .bar::before { height: 40px; }
+    .bar[data-state="degraded"]::before { height: 48px; }
+    .bar[data-state="down"]::before, .bar.is-active::before { height: 56px; }
+    .incident { grid-template-rows: auto auto 1fr; }
+    .incident-tags { align-self: start; }
+    .incident .incident-body { grid-column: 2; grid-row: 1 / span 3; margin-top: 0; }
+  }
+
   /* A day, read under the pointer, on a tap, or with the arrow keys. */
   .tip {
     position: fixed;
     top: 0;
     left: 0;
     z-index: 80;
-    padding: 8px 12px;
-    border: 1px solid var(--ds-color-border-strong);
-    border-radius: var(--ds-radius-lg);
-    background: var(--ds-color-surface-overlay);
-    box-shadow: 0 12px 32px -12px color-mix(in oklab, var(--ds-color-background) 90%, transparent);
+    padding: 10px 16px;
+    border-radius: var(--ds-radius-card);
+    background: var(--ds-color-surface-elevated);
+    box-shadow: var(--ds-shadow-float);
     font-size: var(--ds-font-size-sm);
     line-height: var(--ds-line-height-sm);
     white-space: nowrap;
@@ -799,490 +663,160 @@
   }
 
   .tip[hidden] { display: none; }
-
-  .tip-day {
-    font-family: var(--ds-font-heading), system-ui, sans-serif;
-    font-weight: var(--ds-font-weight-semibold);
-    color: var(--ds-color-text-primary);
-  }
-
+  .tip-day { font-weight: var(--ds-font-weight-semibold); }
   .tip-line { color: var(--ds-color-text-secondary); }
-
-  /* ── Incidents ───────────────────────────────────────────────────────── */
-  .incident.is-open { border-color: color-mix(in oklab, var(--ds-color-warning) 40%, var(--ds-color-border)); }
-
-  .incident.is-open::before {
-    content: "";
-    position: absolute;
-    top: -1px;
-    left: 16px;
-    right: 16px;
-    height: 2px;
-    background: var(--ds-color-warning);
-  }
 
   .incident-tags {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
-    margin-top: var(--ds-space-sm);
+    margin-top: 12px;
+  }
+
+  .incident-tags li {
+    padding: 4px 10px;
+    border-radius: var(--ds-radius-pill);
+    background: var(--ds-color-surface-overlay);
+    font-size: var(--ds-font-size-xs);
+    line-height: var(--ds-line-height-xs);
+    font-weight: var(--ds-font-weight-medium);
   }
 
   .incident-body {
+    max-width: 46rem;
     margin-top: 12px;
     color: var(--ds-color-text-secondary);
     white-space: pre-wrap;
     overflow-wrap: anywhere;
   }
 
-  /* ── How this page works ─────────────────────────────────────────────── */
+  .legend > div {
+    display: grid;
+    gap: 2px 24px;
+    padding-block: 14px;
+  }
+
+  .legend > div + div { background: repeating-linear-gradient(90deg, var(--ds-color-divider) 0 2px, transparent 2px 4px) top / 100% 1px no-repeat; }
+  .legend dd { color: var(--ds-color-text-secondary); }
+
   .prose {
     display: grid;
-    gap: var(--ds-space-md);
-    max-width: 46rem;
+    gap: 14px;
+    margin-top: 18px;
     color: var(--ds-color-text-secondary);
   }
 
-  .legend { display: grid; gap: var(--ds-space-sm); }
-
-  .legend > div {
-    display: grid;
-    grid-template-columns: 7.5rem 1fr;
-    align-items: center;
-    gap: 12px;
+  @media (min-width: 48rem) {
+    .legend > div { grid-template-columns: 7.5rem 1fr; }
   }
 
-  @media (max-width: 29.99rem) {
-    .legend > div { grid-template-columns: 1fr; gap: 6px; }
+  /* From a laptop up the last part is the title at the left line and its words in a column that ends on the right one. */
+  @media (min-width: 64rem) {
+    .how { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 38rem); column-gap: 4rem; }
+    .how > div { margin-top: -10px; }
   }
 
-  .legend dt { line-height: 0; }
-
-  /* fx-underline-draw (the site's fx.css): a gradient underline that draws in on hover and focus. */
-  .fx-underline-draw {
-    background-image:
-      var(--ds-gradient-brand),
-      linear-gradient(var(--fx-underline-rest, var(--ds-color-border-strong)) 0 0);
-    background-size: 0% 2px, 100% 1px;
-    background-position: 0 100%, 0 100%;
-    background-repeat: no-repeat;
+  .link {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: var(--ds-color-border-strong);
+    text-underline-offset: 4px;
+    color: var(--ds-color-text-primary);
   }
 
-  .fx-underline-draw:is(:hover, :focus-visible) { background-size: 100% 2px, 100% 1px; }
+  .link:hover { text-decoration-color: currentColor; }
 
-  /* ── The pill family (the site's pills.css): a status's capsule and its light ── */
-  .pill {
-    --pill-tone: var(--ds-color-accent-mint);
-    --pill-tone-2: var(--ds-color-primary);
-    --pill-ink: var(--pill-tone);
-    --pill-tint: 12%;
-    position: relative;
-    isolation: isolate;
-    display: inline-flex;
-    flex: none;
-    align-items: center;
-    gap: 0.375rem;
-    min-height: 1.625rem;
-    padding: 0.1875rem 0.75rem;
-    border: 1px solid transparent;
-    border-radius: var(--ds-radius-pill);
-    font-size: var(--ds-font-size-xs);
-    line-height: var(--ds-line-height-xs);
-    font-weight: var(--ds-font-weight-semibold);
-    letter-spacing: 0.02em;
-    white-space: nowrap;
-    color: var(--pill-ink);
-    background:
-      linear-gradient(
-          180deg,
-          color-mix(in oklab, var(--pill-tone) var(--pill-tint), var(--ds-color-surface-elevated)),
-          color-mix(in oklab, var(--pill-tone) calc(var(--pill-tint) / 3), var(--ds-color-card))
-        )
-        padding-box,
-      linear-gradient(
-          115deg,
-          color-mix(in oklab, var(--pill-tone) calc(var(--pill-lit) * 100%), var(--ds-color-border-strong)),
-          color-mix(in oklab, var(--pill-tone-2) calc(var(--pill-lit) * 45%), var(--ds-color-border)) 58%,
-          color-mix(in oklab, var(--pill-tone) calc(var(--pill-lit) * 80%), var(--ds-color-border-strong))
-        )
-        border-box;
-  }
+  /* The foot: the lockup, the profiles and the small print on one line, and the name. Under it, on a narrow window, the way to the top has room of its own. */
+  .site-footer { margin-top: 112px; padding-bottom: 88px; }
 
-  .pill::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-    pointer-events: none;
-    box-shadow:
-      inset 0 1px 0 color-mix(in oklab, var(--ds-color-text-primary) 16%, transparent),
-      inset 0 -1px 0 color-mix(in oklab, var(--ds-color-background) 50%, transparent),
-      0 5px 14px -6px color-mix(in oklab, var(--pill-tone) calc(var(--pill-lit) * (32% + var(--pill-glow) * 38%)), transparent);
-  }
-
-  .pill::after {
-    content: "";
-    position: absolute;
-    inset: -1px;
-    z-index: -1;
-    border-radius: inherit;
-    pointer-events: none;
-    background: linear-gradient(105deg, transparent 36%, color-mix(in oklab, var(--ds-color-text-primary) 30%, transparent) 50%, transparent 64%) 100% 0 / 300% 100% no-repeat;
-  }
-
-  .pill-brand { --pill-tone: var(--ds-color-accent-mint); --pill-tone-2: var(--ds-color-primary); }
-  .pill-neutral { --pill-ink: var(--ds-color-text-secondary); --pill-lit: 0.3; --pill-tint: 0%; }
-  .pill-success { --pill-tone: var(--ds-color-success); --pill-tone-2: var(--ds-color-success); }
-  .pill-warning { --pill-tone: var(--ds-color-warning); --pill-tone-2: var(--ds-color-warning); }
-  .pill-danger { --pill-tone: var(--ds-color-danger); --pill-tone-2: var(--ds-color-danger); }
-
-  .pill-dot {
-    position: relative;
-    flex: none;
-    width: 6px;
-    height: 6px;
-    border-radius: var(--ds-radius-pill);
-    background: var(--pill-tone);
-    box-shadow:
-      0 0 0 2px color-mix(in oklab, var(--pill-tone) 18%, transparent),
-      0 0 8px 1px color-mix(in oklab, var(--pill-tone) 75%, transparent);
-  }
-
-  .pill-dot::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: var(--pill-tone);
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  .pill-neutral .pill-dot {
-    background: var(--ds-color-text-muted);
-    box-shadow: none;
-  }
-
-  /* ── The footer: the lockup, the profiles, the small print, the wordmark ── */
-  .site-footer {
-    --fx-underline-rest: transparent;
-    position: relative;
-    margin-top: 96px;
-    overflow-x: clip;
-  }
-
-  .rule {
-    display: block;
-    height: 1px;
-    margin: 0;
-    border: 0;
-    background: var(--ds-color-border);
+  @media (min-width: 80rem) {
+    .site-footer { padding-bottom: 36px; }
   }
 
   .footer-inner {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: var(--ds-space-sm);
-    padding-top: var(--ds-space-2xl);
-    padding-bottom: var(--ds-space-lg);
+    gap: 14px;
+    padding-top: 36px;
+    background: repeating-linear-gradient(90deg, var(--ds-color-divider) 0 2px, transparent 2px 4px) top / 100% 1px no-repeat;
     text-align: center;
   }
 
-  .social {
-    display: flex;
-    align-items: center;
-    gap: var(--ds-space-xs);
+  @media (min-width: 48rem) {
+    .footer-inner { display: grid; grid-template-columns: 1fr auto 1fr; justify-items: start; }
+    .footer-inner .small-links { justify-self: end; text-align: right; }
   }
+
+  .social { display: flex; align-items: center; gap: 8px; }
 
   .social a {
-    display: inline-flex;
-    padding: var(--ds-space-xs);
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
     border-radius: var(--ds-radius-pill);
-    color: var(--ds-color-text-secondary);
+    background: var(--ds-color-surface-overlay);
   }
 
-  .social a:is(:hover, :focus-visible) { color: var(--ds-color-text-primary); }
-  .small-links a:hover { color: var(--ds-color-text-secondary); }
+  .social a:hover { background: var(--ds-color-control-wash); }
+  .social svg { width: 18px; height: 18px; }
 
-  /* The big wordmark across the foot (the site's chrome.css, .chrome-wordmark): a decoration, aria-hidden. */
-  .chrome-wordmark {
-    display: block;
-    margin-top: var(--ds-space-xl);
-    overflow-x: visible;
-    overflow-y: clip;
-    font-family: var(--ds-font-heading), system-ui, sans-serif;
-    font-size: 30vw;
-    font-weight: var(--ds-font-weight-bold);
-    line-height: 0.8;
-    letter-spacing: -0.065em;
-    text-align: center;
-    white-space: nowrap;
+  .small-links {
+    font-size: var(--ds-font-size-sm);
+    line-height: var(--ds-line-height-sm);
+    color: var(--ds-color-text-muted);
+  }
+
+  /* The flag's own width leaves room before the dot; as much after it. */
+  .small-links .link { margin-left: 0.3em; }
+
+  /*
+   * The name, from margin to margin, cut out of a quiet ground by its own outline (the site's own file for it). A script
+   * weaves the site's threads through it, once: a still. Without a script it is the same word in the quiet ground.
+   */
+  .wordmark {
+    margin-top: var(--ds-space-2xl);
+    aspect-ratio: 265.81 / 72.83;
+    background: color-mix(in srgb, var(--ds-color-text-primary) 10%, transparent);
+    -webkit-mask: url("assets/earnd-word.svg") center / 100% 100% no-repeat;
+    mask: url("assets/earnd-word.svg") center / 100% 100% no-repeat;
     user-select: none;
     pointer-events: none;
-    view-timeline: --chrome-wordmark block;
   }
 
-  @media (min-width: 40rem) {
-    .chrome-wordmark { font-size: 22vw; }
-  }
+  .wordmark canvas { display: block; width: 100%; height: 100%; }
 
-  .chrome-wordmark::before {
-    content: attr(data-wordmark);
-    display: block;
-    padding: 0.04em 0.08em 0;
-    color: var(--ds-color-primary);
-    background-image:
-      linear-gradient(
-        105deg,
-        transparent calc(var(--chrome-sweep-x) - 7%),
-        color-mix(in oklab, var(--ds-color-text-primary) calc(var(--chrome-sweep-on) * 92%), transparent) var(--chrome-sweep-x),
-        transparent calc(var(--chrome-sweep-x) + 7%)
-      ),
-      radial-gradient(30vw 150% at var(--chrome-sweep-x) 50%, color-mix(in oklab, var(--ds-color-accent-mint) calc(var(--chrome-sweep-on) * 45%), transparent), transparent 70%),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
-      linear-gradient(100deg, var(--ds-color-brand-start), var(--ds-color-brand-mid) 52%, var(--ds-color-brand-end));
-    background-size: 100% 100%, 100% 100%, 180px 180px, 100% 100%;
-    background-blend-mode: normal, normal, overlay, normal;
-    -webkit-mask-image: linear-gradient(to bottom, var(--ds-color-background) 30%, color-mix(in oklab, var(--ds-color-background) 22%, transparent));
-    mask-image: linear-gradient(to bottom, var(--ds-color-background) 30%, color-mix(in oklab, var(--ds-color-background) 22%, transparent));
-  }
-
-  @supports (background-clip: text) or (-webkit-background-clip: text) {
-    .chrome-wordmark::before {
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-  }
-
-  /*
-   * Motion, the site's way: still first (reduced motion and no script get every word in place),
-   * entrances move and never fade, every loop rests when the visitor is idle (html[data-idle],
-   * after 12 s without input), and nothing replays when fresh results come in (html[data-settled]).
-   */
+  /* Motion: still first; what comes only moves and never fades, and nothing plays again when fresh results come in (html[data-settled]). Nothing loops. */
   @media screen and (prefers-reduced-motion: no-preference) {
-    /* Film grain over the page, the phones' still tile (the site's fx.css, fx-grain). */
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: 70;
-      pointer-events: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
-      background-size: 160px 160px;
-      opacity: var(--ds-grain-opacity-lite);
-    }
-
     .skip-link { transition: transform var(--ds-motion-base) var(--ds-ease-standard); }
-    .reading-title { animation: fx-view-rise var(--ds-motion-reveal) var(--ds-ease-entrance) backwards; }
-    .fx-gradient-sweep[data-fx-sweep="on"] { animation: fx-sweep-pass 1.2s ease-in-out both; }
-    .rise { animation: fx-view-rise var(--ds-motion-reveal) var(--ds-ease-entrance) var(--delay, 0ms) backwards; }
-    .ins-rule { animation: fx-draw var(--ds-motion-draw) var(--ds-ease-entrance) 80ms both; }
-    .bar { animation: bar-rise var(--ds-motion-draw) var(--ds-ease-entrance) calc(var(--i, 0) * 4ms + 160ms) backwards; }
-    .overall .ins-tick-tl { animation: fx-lock-tl var(--ds-motion-reveal) var(--ds-ease-entrance) 180ms both; }
-    .overall .ins-tick-br { animation: fx-lock-br var(--ds-motion-reveal) var(--ds-ease-entrance) 180ms both; }
-    .overall-light { animation: fx-light var(--ds-motion-slow) var(--ds-ease-entrance) 200ms both; }
-    .overall:not([data-state="unknown"]) .overall-light::after { animation: pill-ping 2.8s var(--ds-ease-standard) 1.2s infinite; }
-
-    .social a { transition: color var(--ds-motion-fast) var(--ds-ease-standard); }
-    .bar { transition: box-shadow var(--ds-motion-fast) var(--ds-ease-standard); }
-
-    .fx-underline-draw {
-      transition:
-        background-size var(--ds-motion-slow) var(--ds-ease-entrance),
-        color var(--ds-motion-fast) var(--ds-ease-standard);
-    }
-
-    .pill {
-      transition:
-        --pill-lit var(--ds-motion-slow) var(--ds-ease-standard),
-        --pill-glow var(--ds-motion-slow) var(--ds-ease-standard),
-        color var(--ds-motion-base) var(--ds-ease-standard);
-    }
-
-    /* A status settles into its tone as the page opens, grey to colour (pill-settle-on). */
-    .pill-settle-on {
-      transition:
-        --pill-lit 700ms var(--ds-ease-entrance) 150ms,
-        color 700ms var(--ds-ease-entrance) 150ms;
-    }
-
-    @starting-style {
-      .pill-settle-on {
-        --pill-lit: 0;
-        color: var(--ds-color-text-secondary);
-      }
-    }
-
-    .pill-live .pill-dot::after { animation: pill-ping 2.8s var(--ds-ease-standard) 1.2s infinite; }
-
-    @media (hover: hover) and (pointer: fine) {
-      .pill:hover::after,
-      .component:hover .pill::after { animation: pill-sheen 900ms var(--ds-ease-standard); }
-    }
-
-    html[data-idle] .pill-live .pill-dot::after,
-    html[data-idle] .overall .overall-light::after { animation: none; }
-
-    html[data-settled] :is(.rise, .bar, .ins-rule, .overall-light, .ins-tick) { animation: none; }
-
-    .chrome-wordmark {
-      transition:
-        --chrome-sweep-x 900ms var(--ds-ease-entrance),
-        --chrome-sweep-on 600ms var(--ds-ease-standard);
-    }
-
-    .chrome-wordmark[data-reveal="once"]::before { transition: translate 1200ms var(--ds-ease-entrance); }
-    .chrome-wordmark[data-reveal="once"]:not([data-revealed])::before { translate: 0 100%; }
-
-    @media (pointer: coarse), (max-width: 47.99rem) {
-      .chrome-wordmark[data-reveal="once"]:not([data-revealed])::before { translate: 0 24%; }
-    }
-
-    @supports (animation-timeline: view()) {
-      .chrome-wordmark[data-reveal="scrub"]::before {
-        animation: chrome-wordmark-rise linear both;
-        animation-timeline: --chrome-wordmark;
-        animation-range: entry 0% entry 90%;
-      }
-    }
-  }
-
-  /*
-   * The header's and the back-to-top control's motion, the site's (its chrome.css), behind the same
-   * gate: under reduced motion the header never leaves.
-   */
-  @media screen and (prefers-reduced-motion: no-preference) {
-    /*
-     * The header drops in as the page opens. It steps up out of the way by the translate property,
-     * so the entrance (a transform) is untouched: leaving gathers speed, coming back lands softly.
-     */
-    .chrome-header {
-      animation: enter-header var(--ds-motion-slow) var(--ds-ease-entrance) 150ms backwards;
-      transition: translate 520ms var(--ds-ease-entrance);
-    }
-
+    .panel, .threads { animation: rise var(--ds-motion-reveal) var(--ds-ease-entrance) backwards; }
+    html[data-settled] .panel { animation: none; }
+    .bar::before { transition: width var(--ds-motion-fast) var(--ds-ease-standard), height var(--ds-motion-fast) var(--ds-ease-standard); }
+    .chrome-header { transition: translate 320ms var(--ds-ease-entrance); }
     .chrome-header[data-retreat="away"]:not([data-peek], :has(:focus-visible)) {
-      translate: 0 calc(-100% - 8px);
-      transition: translate 380ms cubic-bezier(0.55, 0, 0.75, 0.15);
+      translate: 0 calc(-100% - 28px);
+      transition: translate 240ms var(--ds-ease-exit);
     }
-
-    .chrome-bar,
-    .chrome-top {
-      transition:
-        color var(--ds-motion-fast) var(--ds-ease-standard),
-        background-color var(--ds-motion-fast) var(--ds-ease-standard),
-        border-color var(--ds-motion-fast) var(--ds-ease-standard);
-    }
-
-    .chrome-cta {
-      transition:
-        color var(--ds-motion-fast) var(--ds-ease-standard),
-        background-color var(--ds-motion-fast) var(--ds-ease-standard),
-        outline-color var(--ds-motion-fast) var(--ds-ease-standard),
-        scale var(--ds-motion-fast) var(--ds-ease-standard);
-    }
-
-    .chrome-cta:focus-visible::after { animation: fx-shine-pass 0.9s ease-in-out; }
-
-    @media (hover: hover) {
-      .chrome-cta:hover::after { animation: fx-shine-pass 0.9s ease-in-out; }
-
-      /* Its arrow leans out toward the site. */
-      .chrome-cta svg { transition: transform var(--ds-motion-base) var(--ds-ease-standard); }
-      .chrome-cta:hover svg { transform: translate(2px, -2px); }
-    }
-
-    /* A press on a touch screen sinks it a little. */
-    @media (pointer: coarse) {
-      .chrome-cta:active { scale: 0.96; }
-    }
-
-    /* The beam: one loop in 6 s, one in 2 s under the pointer or keyboard focus (the boost turns on top of the loop). */
-    @media (hover: hover) and (pointer: fine) {
-      .chrome-cta::before {
-        background: var(--fx-beam-ring);
-        animation:
-          fx-beam-turn 6s linear infinite,
-          fx-beam-boost 3s linear infinite paused;
-      }
-
-      .chrome-cta:is(:hover, :focus-visible)::before { animation-play-state: running, running; }
-
-      /* After those, and above them: it rests while the page moves, when the visitor is idle and while the header is away. */
-      .chrome-header .chrome-cta[data-beam="rest"]::before,
-      html[data-idle] .chrome-header .chrome-cta::before,
-      .chrome-header[data-retreat="away"]:not([data-peek], :has(:focus-visible)) .chrome-cta::before {
-        animation-play-state: paused, paused;
-      }
-    }
-
-    .chrome-top-wrap {
-      transition:
-        opacity var(--ds-motion-base) var(--ds-ease-standard),
-        translate var(--ds-motion-base) var(--ds-ease-standard);
-    }
-
-    /* The back-to-top arrow lifts a little under the pointer. */
-    @media (hover: hover) {
-      .chrome-top svg { transition: translate 320ms var(--ds-ease-entrance); }
-      .chrome-top:hover svg { translate: 0 -2px; }
-    }
+    .chrome-bar { transition: background-color var(--ds-motion-base) var(--ds-ease-standard), box-shadow var(--ds-motion-base) var(--ds-ease-standard), padding var(--ds-motion-base) var(--ds-ease-standard); }
+    .chrome-cta, .chrome-top, .social a { transition: background-color var(--ds-motion-fast) var(--ds-ease-standard), box-shadow var(--ds-motion-base) var(--ds-ease-standard), scale var(--ds-motion-fast) var(--ds-ease-standard); }
+    .chrome-cta:active, .chrome-top:active { scale: 0.97; }
+    .chrome-top-wrap { transition: opacity var(--ds-motion-base) var(--ds-ease-standard), translate var(--ds-motion-base) var(--ds-ease-standard); }
   }
 
-  @keyframes enter-header { from { opacity: 0; transform: translateY(-12px); } }
+  @keyframes rise { from { transform: translateY(14px); } }
 
-  @keyframes fx-shine-pass {
-    from { background-position: 100% 0; }
-    to { background-position: 0% 0; }
+  /* Forced colours and print: edges for cards and dots, the page's own bars kept in the text's colour. */
+  @media (forced-colors: active) {
+    .wordmark { display: none; }
+    .panel, .chrome-cta, .chrome-top, .tip { border: 1px solid; }
+    .bar::before, .state::before, .overall-light { forced-color-adjust: none; }
   }
 
-  @keyframes fx-beam-turn { to { --fx-beam-angle: 360deg; } }
-  @keyframes fx-beam-boost { to { --fx-beam-boost: 360deg; } }
-
-  @keyframes fx-view-rise { from { transform: translateY(16px); } }
-  @keyframes fx-draw { from { transform: scaleX(0); } }
-  @keyframes fx-light { from { transform: scale(0.4); opacity: 0; } }
-  @keyframes fx-lock-tl { from { transform: translate(-6px, -6px); opacity: 0; } }
-  @keyframes fx-lock-br { from { transform: translate(6px, 6px); opacity: 0; } }
-  @keyframes bar-rise { from { transform: scaleY(0.2); } }
-
-  @keyframes fx-sweep-pass {
-    from { background-position: 100% 0, 0 0; }
-    to { background-position: 0% 0, 0 0; }
-  }
-
-  @keyframes pill-sheen {
-    from { background-position: 100% 0; }
-    to { background-position: 0% 0; }
-  }
-
-  @keyframes pill-ping {
-    0% { opacity: 0.6; transform: scale(1); }
-    55%, 100% { opacity: 0; transform: scale(3.4); }
-  }
-
-  @keyframes chrome-wordmark-rise {
-    from { translate: 0 100%; }
-    to { translate: 0 0; }
-  }
-
-  /* Forced colours and print: the plain text colour, outlined capsules, no decoration. */
-  @media (forced-colors: active), print {
-    .fx-gradient-sweep { background-image: none; -webkit-text-fill-color: currentColor; }
-    .pill { border-color: currentColor; background: none; }
-    .pill::before, .pill::after { display: none; }
-    .chrome-wordmark, body::before { display: none; }
-    .fx-underline-draw { background-image: none; text-decoration-line: underline; }
-    .chrome-cta::before, .chrome-cta::after, .chrome-top-ring { display: none; }
-  }
-
-  /* On paper the header stands once, at the top of the first page, and the back-to-top control is left off. */
+  /* On paper the header stands once, at the top of the first page. */
   @media print {
     .chrome-header { position: absolute; }
-    .chrome-top-wrap { display: none; }
+    .chrome-top-wrap, .wordmark { display: none; }
   }
 </style>
 </head>
@@ -1290,13 +824,13 @@
 <a href="#main" class="skip-link">Skip to content</a>
 
 <!--
-  The site's header (its Nav), its look and its motion: the lockup, and the way to earnd.life,
+  The site's header, its look and the way it steps aside: the lockup, and the way to earnd.life,
   which opens in a new tab so this page stays open.
 -->
 <header class="chrome-header">
   <div class="chrome-bar">
     <a class="chrome-logo" href="https://earnd.life" target="_blank" rel="noopener" aria-label="Earnd home (opens in a new tab)">
-      <img class="chrome-logo-mark" src="assets/earnd-mark-on-dark.svg" alt="" width="30" height="36">
+      <picture><source media="(prefers-color-scheme: dark)" srcset="assets/earnd-mark-on-dark.svg"><img class="chrome-logo-mark" src="assets/earnd-mark-on-light.svg" alt="" width="30" height="36"></picture>
       <span class="chrome-logo-word">Earnd</span>
     </a>
     <a class="chrome-cta" href="https://earnd.life" target="_blank" rel="noopener">earnd.life<span class="sr-only"> (opens in a new tab)</span> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="currentColor" aria-hidden="true"><path d="M9 6.65032C9 6.65032 15.9383 6.10759 16.9154 7.08463C17.8924 8.06167 17.3496 15 17.3496 15M16.5 7.5L6.5 17.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg></a>
@@ -1305,65 +839,60 @@
 
 <main id="main" class="container">
   <div class="page-head">
-    <h1 class="reading-title"><span class="fx-gradient-sweep" data-fx-sweep="on">Status</span></h1>
-    <p class="caption muted" id="checked">Loading the latest check.</p>
-  </div>
-
-  <section class="overall" id="overall" data-state="unknown" aria-labelledby="headline">
-    <span class="ins-tick ins-tick-tl" aria-hidden="true"></span>
-    <span class="ins-tick ins-tick-br" aria-hidden="true"></span>
-    <span class="overall-light" aria-hidden="true"></span>
-    <div>
+    <!-- The threads of earnd.life, a still for each ground. -->
+    <div class="threads" aria-hidden="true"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/threads-on-dark.webp"><img src="assets/threads-on-light.webp" alt="" width="700" height="700"></picture></div>
+    <h1 class="page-title">Status</h1>
+    <noscript><p class="no-script">This page needs JavaScript to read the latest check.</p></noscript>
+    <section class="overall" id="overall" data-state="unknown" aria-labelledby="headline">
       <h2 class="overall-title" id="headline">Checking</h2>
-      <p class="overall-detail" id="overall-detail">Reading the latest results.</p>
-    </div>
-  </section>
+      <p class="overall-line"><span class="overall-light" aria-hidden="true"></span><span id="overall-detail">Reading the latest results.</span></p>
+      <p class="checked" id="checked">Loading the latest check.</p>
+    </section>
+  </div>
 
   <div class="now" id="now" hidden></div>
 
-  <section class="sec" aria-labelledby="components-title">
-    <span class="ins-rule" aria-hidden="true"></span>
-    <h2 class="sec-title" id="components-title"><span class="sec-num ins-mono ins-label" data-mono="01" aria-hidden="true"></span>Components</h2>
-    <div class="components" id="components"><p class="empty">Loading.</p></div>
+  <section class="sec results" aria-labelledby="components-title">
+    <h2 class="sec-title" id="components-title">What we check</h2>
+    <div id="components"><p class="empty">Loading.</p></div>
   </section>
 
-  <section class="sec" aria-labelledby="incidents-title">
-    <span class="ins-rule" aria-hidden="true"></span>
-    <h2 class="sec-title" id="incidents-title"><span class="sec-num ins-mono ins-label" data-mono="02" aria-hidden="true"></span>Incidents</h2>
-    <div class="incidents" id="incidents"><p class="empty">Loading.</p></div>
+  <section class="sec results" aria-labelledby="incidents-title">
+    <h2 class="sec-title" id="incidents-title">Past problems</h2>
+    <div id="incidents"><p class="empty">Loading.</p></div>
   </section>
 
-  <section class="sec" aria-labelledby="how-title">
-    <span class="ins-rule" aria-hidden="true"></span>
-    <h2 class="sec-title" id="how-title"><span class="sec-num ins-mono ins-label" data-mono="03" aria-hidden="true"></span>How this page works</h2>
-    <div class="prose">
+  <section class="sec how" aria-labelledby="how-title">
+    <h2 class="sec-title" id="how-title">How this page works</h2>
+    <div>
       <dl class="legend">
         <div>
-          <dt><span class="pill pill-success"><span class="pill-dot" aria-hidden="true"></span>Up</span></dt>
-          <dd>An expected answer came back quickly, on the first try.</dd>
+          <dt class="state state-success">Up</dt>
+          <dd>It answered quickly, on the first&nbsp;try.</dd>
         </div>
         <div>
-          <dt><span class="pill pill-warning"><span class="pill-dot" aria-hidden="true"></span>Degraded</span></dt>
-          <dd>It answered, but slowly or only on the second try.</dd>
+          <dt class="state state-warning">Slow</dt>
+          <dd>It answered slowly, or on the second&nbsp;try.</dd>
         </div>
         <div>
-          <dt><span class="pill pill-danger"><span class="pill-dot" aria-hidden="true"></span>Down</span></dt>
-          <dd>No expected answer in two tries: a time-out, a refused connection, an error.</dd>
+          <dt class="state state-danger">Down</dt>
+          <dd>No answer in two tries, or only an&nbsp;error.</dd>
         </div>
       </dl>
-      <p>Uptime is the share of checks that were not down. Degraded counts as up, because slow is not out. Each bar is one day, in UTC; times on this page are in IST.</p>
-      <p>The checks are scheduled every <span id="every">30</span> minutes and run outside Earnd's own servers, so this page stays up when the site does not. A scheduled check sometimes runs later than planned.</p>
+      <div class="prose">
+      <p>Uptime is the share of checks that were not down. Slow counts as up. Each bar is one day, counted from 5:30&nbsp;am. All times are&nbsp;in&nbsp;IST.</p>
+      <p>A check runs about every <span id="every">30</span> minutes, from outside Earnd's own servers, so this page stays up when the site does not. Now and then a check runs&nbsp;late.</p>
+      </div>
     </div>
   </section>
 
-  <noscript><p class="empty">This page needs JavaScript to read the latest check.</p></noscript>
 </main>
 
 <footer class="site-footer" id="footer">
-  <hr class="rule">
-  <div class="container footer-inner">
+  <div class="container">
+  <div class="footer-inner">
     <a class="chrome-logo" href="https://earnd.life" target="_blank" rel="noopener" aria-label="Earnd home (opens in a new tab)">
-      <img class="chrome-logo-mark" src="assets/earnd-mark-on-dark.svg" alt="" width="30" height="36">
+      <picture><source media="(prefers-color-scheme: dark)" srcset="assets/earnd-mark-on-dark.svg"><img class="chrome-logo-mark" src="assets/earnd-mark-on-light.svg" alt="" width="30" height="36"></picture>
       <span class="chrome-logo-word">Earnd</span>
     </a>
     <!-- The brand's live profiles, in the site's order (content/brand.ts; content/status-page.test.ts holds them). -->
@@ -1377,9 +906,10 @@
         <li><a href="https://www.reddit.com/r/EarndLife/" target="_blank" rel="me noopener" aria-label="Earnd on Reddit"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="currentColor" aria-hidden="true"><path d="M15 17C14.1556 17.6293 13.1196 18 12 18C10.8804 18 9.84437 17.6293 8.99998 17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path><path d="M18.5 4.5C18.5 5.32843 17.8284 6 17 6C16.1716 6 15.5 5.32843 15.5 4.5C15.5 3.67157 16.1716 3 17 3C17.8284 3 18.5 3.67157 18.5 4.5Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path><path d="M15.5 4.5C14.3333 4.66667 12 5.8 12 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path><path d="M12 21C16.4183 21 20 18.3137 20 15C20 14.6482 19.9573 14.304 19.8799 13.9688C21.0801 13.7856 22 12.7514 22 11.5C22 10.1193 20.8807 9 19.5 9C18.4903 9 17.6221 9.59932 17.2275 10.4609C15.8253 9.55191 13.9989 9 12 9C10.0007 9 8.17381 9.55164 6.77147 10.4609C6.37678 9.59952 5.50951 9 4.49998 9C3.11927 9 1.99998 10.1193 1.99998 11.5C1.99998 12.7511 2.91935 13.7852 4.11913 13.9688C4.04169 14.3039 3.99998 14.6483 3.99998 15C3.99998 18.3137 7.58171 21 12 21Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path><path d="M15.25 13H15M15.5 13C15.5 13.2761 15.2761 13.5 15 13.5C14.7238 13.5 14.5 13.2761 14.5 13C14.5 12.7239 14.7238 12.5 15 12.5C15.2761 12.5 15.5 12.7239 15.5 13Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path><path d="M9.74998 13H9.49998M9.99998 13C9.99998 13.2761 9.77612 13.5 9.49998 13.5C9.22384 13.5 8.99998 13.2761 8.99998 13C8.99998 12.7239 9.22384 12.5 9.49998 12.5C9.77612 12.5 9.99998 12.7239 9.99998 13Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg></a></li>
       </ul>
     </nav>
-    <p class="caption muted small-links">© <span id="year">2026</span> Earnd · Made for India 🇮🇳 · <a class="fx-underline-draw" href="mailto:hello@earnd.life">hello@earnd.life</a></p>
+    <p class="small-links">© <span id="year">2026</span> Earnd · Made for India 🇮🇳 · <a class="link" href="mailto:hello@earnd.life">hello@earnd.life</a></p>
   </div>
-  <div class="chrome-wordmark" data-wordmark="Earnd" aria-hidden="true"></div>
+  <div class="wordmark" aria-hidden="true"></div>
+  </div>
 </footer>
 
 <div class="tip" id="tip" hidden><div class="tip-day"></div><div class="tip-line"></div></div>
@@ -1388,20 +918,16 @@
 <!-- Back to the top (the site's ScrollToTop). -->
 <div class="chrome-top-wrap" data-scroll-top aria-hidden="true">
   <button class="chrome-top" type="button" aria-label="Scroll back to top" disabled tabindex="-1"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="currentColor" aria-hidden="true"><path d="M17.9998 15C17.9998 15 13.5809 9.00001 11.9998 9C10.4187 8.99999 5.99985 15 5.99985 15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg></button>
-  <span class="chrome-top-ring" aria-hidden="true"></span>
 </div>
 
 <script>
-// The header, its button and the back-to-top control, as the site's (its Nav, its magnetic call
-// to action and ScrollToTop). A script of their own, so they work while the results are still
-// on their way.
+// The header and the back-to-top control, as the site's (its Nav and ScrollToTop). A script of their
+// own, so they work while the results are still on their way.
 (() => {
   const root = document.documentElement;
   const header = document.querySelector(".chrome-header");
-  const cta = header.querySelector(".chrome-cta");
   const top = document.querySelector("[data-scroll-top]");
   const topButton = top.querySelector("button");
-  const ring = top.querySelector(".chrome-top-ring");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const fine = matchMedia("(hover: hover) and (pointer: fine)");
 
@@ -1430,7 +956,7 @@
       if (room.hidden) header.dataset.retreat = "away";
       else delete header.dataset.retreat;
     }
-    // The back-to-top control, once the page is most of a screen down; its ring follows the page while motion plays.
+    // The back-to-top control, once the page is most of a screen down.
     const shown = y > innerHeight * 0.8;
     if (shown !== top.hasAttribute("data-visible")) {
       top.toggleAttribute("data-visible", shown);
@@ -1438,95 +964,18 @@
       topButton.disabled = !shown;
       topButton.tabIndex = shown ? 0 : -1;
     }
-    if (moving && max > 0) ring.style.setProperty("--chrome-progress", Math.min(1, Math.max(0, y / max)).toFixed(4));
-    else ring.style.removeProperty("--chrome-progress");
   };
-  // The button's beam rests while the page moves (and when the visitor is idle: html[data-idle]).
-  let still = 0;
-  addEventListener("scroll", () => {
-    frame ||= requestAnimationFrame(place);
-    if (!cta.dataset.beam) cta.dataset.beam = "rest";
-    clearTimeout(still);
-    still = setTimeout(() => delete cta.dataset.beam, 180);
-  }, { passive: true });
+  addEventListener("scroll", () => (frame ||= requestAnimationFrame(place)), { passive: true });
   addEventListener("resize", () => (frame ||= requestAnimationFrame(place)));
   reduced.addEventListener("change", place);
   place();
 
-  // ── The button's lean (the site's magnetic call to action) ──
-  // For a mouse or a trackpad with motion on: within 24 px of the button it leans toward the
-  // pointer, by 0.32 of the pointer's way from its centre and 12 px at most, closing in over about
-  // 0.4 s; once the pointer goes it springs home in 0.9 s on elastic.out(1, 0.5). It moves by the
-  // CSS translate property alone, so the press (scale) composes with it, and reads its box in the
-  // frame after a move, as the header it sits in moves; a pointer far from it costs no read.
-  const boing = (t) => (t >= 1 ? 1 : 2 ** (-10 * t) * Math.sin((t - 0.125) * 4 * Math.PI) + 1);
-  let lean = { x: 0, y: 0 };
-  let aim = null;
-  let home = null;
-  let seen = null;
-  let pointer = null;
-  let last = 0;
-  let pulling = 0;
-  const show = () => (cta.style.translate = lean.x || lean.y ? `${lean.x.toFixed(2)}px ${lean.y.toFixed(2)}px` : "");
-  const letGo = (now) => {
-    if (aim) home = { from: lean, start: now };
-    aim = null;
-  };
-  const pull = (now) => {
-    pulling = 0;
-    const dt = last ? now - last : 16;
-    last = now;
-    if (pointer) {
-      const p = pointer;
-      pointer = null;
-      const far = !aim && !home && seen && (p.x < seen.left - 160 || p.x > seen.right + 160 || p.y < seen.top - 160 || p.y > seen.bottom + 160);
-      if (!far) {
-        const box = cta.getBoundingClientRect();
-        seen = { left: box.left - lean.x, right: box.right - lean.x, top: box.top - lean.y, bottom: box.bottom - lean.y };
-        if (Math.max(seen.left - p.x, p.x - seen.right) > 24 || Math.max(seen.top - p.y, p.y - seen.bottom) > 24) letGo(now);
-        else {
-          const dx = (p.x - (seen.left + seen.right) / 2) * 0.32;
-          const dy = (p.y - (seen.top + seen.bottom) / 2) * 0.32;
-          const k = Math.min(1, 12 / Math.hypot(dx, dy));
-          aim = { x: dx * k, y: dy * k };
-          home = null;
-        }
-      }
-    }
-    if (aim) {
-      const share = 1 - Math.exp(-dt / 90);
-      lean = { x: lean.x + (aim.x - lean.x) * share, y: lean.y + (aim.y - lean.y) * share };
-      if (Math.abs(aim.x - lean.x) < 0.05 && Math.abs(aim.y - lean.y) < 0.05) lean = aim;
-    } else if (home) {
-      const t = Math.min(1, (now - home.start) / 900);
-      lean = { x: home.from.x * (1 - boing(t)), y: home.from.y * (1 - boing(t)) };
-      if (t >= 1) home = null;
-    }
-    show();
-    if ((aim && lean !== aim) || home) pulling = requestAnimationFrame(pull);
-    else last = 0;
-  };
-  reduced.addEventListener("change", () => {
-    if (!reduced.matches) return;
-    aim = home = null;
-    lean = { x: 0, y: 0 };
-    show();
-  });
-  // A mouse along the top edge of the window brings the header back to be used; near the button it pulls it.
+  // A mouse along the top edge of the window brings the header back to be used.
   addEventListener("pointermove", (e) => {
-    if (!fine.matches || e.pointerType === "touch") return;
-    header.toggleAttribute("data-peek", e.clientY < 72);
-    if (reduced.matches) return;
-    pointer = { x: e.clientX, y: e.clientY };
-    pulling ||= requestAnimationFrame(pull);
+    if (fine.matches && e.pointerType !== "touch") header.toggleAttribute("data-peek", e.clientY < 72);
   }, { passive: true });
-  // Leaving the window lets go of both.
   document.addEventListener("pointerout", (e) => {
-    if (e.relatedTarget) return;
-    header.removeAttribute("data-peek");
-    pointer = null;
-    letGo(performance.now());
-    pulling ||= requestAnimationFrame(pull);
+    if (!e.relatedTarget) header.removeAttribute("data-peek");
   }, { passive: true });
 
   // ── Back to the top ──
@@ -1559,12 +1008,74 @@
   });
   for (const type of ["wheel", "touchstart", "keydown"]) addEventListener(type, stop, { passive: true });
 })();
+
+// The threads in the name at the foot: the site's own weave (its Ribbon, "fill"), drawn as lines on one canvas, once for
+// a width and a ground, as the foot comes near. Four bands wound into each other; one light, green with gold behind it.
+// A low word has fewer threads, as the site's has (counted for 300 px of height, never under 7), so they are seen one by one.
+(() => {
+  const word = document.querySelector(".wordmark");
+  const dark = matchMedia("(prefers-color-scheme: dark)");
+  const TAU = Math.PI * 2;
+  // How far a band's threads swing, one wave and one swelling of it (all in heights of the word), how much, and its threads.
+  const BANDS = [[0.5, 0.92, 0.46, 0.12, 92], [0.44, 0.46, 0.92, -0.18, 64], [0.3, 0.31, 0.62, 0.2, 40], [0.14, 0.23, 0.46, 0.2, 22]];
+  const canvas = document.createElement("canvas");
+  let drawn = "";
+  const draw = () => {
+    const [w, h] = [word.clientWidth, word.clientHeight];
+    const key = `${w} ${dark.matches}`;
+    if (!w || key === drawn) return;
+    drawn = key;
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    [canvas.width, canvas.height] = [Math.round(w * dpr), Math.round(h * dpr)];
+    const to = canvas.getContext("2d");
+    if (!to) return;
+    to.scale(dpr, dpr);
+    const role = (name) => getComputedStyle(document.documentElement).getPropertyValue(`--ds-color-${name}`).trim();
+    const rgb = (name) => [1, 3, 5].map((i) => parseInt(role(name).slice(i, i + 2), 16));
+    const [ink, green, gold] = ["text-primary", "primary", "gold"].map(rgb);
+    const mix = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
+    BANDS.forEach(([swing, wave, swell, more, most], band) => {
+      const threads = Math.max(7, Math.round(most * Math.min(1, h / 300)));
+      const paint = to.createLinearGradient(0, 0, w, 0);
+      for (let i = 0; i <= 40; i++) {
+        const at = (i / 40 - 0.5) * TAU * 0.92 + 0.55 - band * 0.3;
+        const front = (0.5 + 0.5 * Math.cos(at)) ** 6;
+        const behind = (0.5 + 0.5 * Math.cos(at + 0.95)) ** 8;
+        const lit = Math.min(1, front + behind);
+        const hue = mix(ink, mix(green, gold, behind / Math.max(front + behind, 0.001)), Math.min(1, lit * 1.25));
+        paint.addColorStop(i / 40, `rgb(${hue.map(Math.round).join(" ")} / ${(0.24 * (1 + 1.1 * lit)).toFixed(3)})`);
+      }
+      to.strokeStyle = paint;
+      to.lineWidth = 0.6 * Math.min(1.4, Math.max(0.9, (h / 190) ** 0.35));
+      const step = Math.max(1, (wave * h) / 48);
+      for (let j = 0; j < threads; j++) {
+        to.beginPath();
+        for (let x = -step; x <= w + step; x += step) to.lineTo(x, h / 2 + 0.92 * swing * h * (1 + more * Math.cos((TAU * x) / (swell * h))) * Math.cos((TAU * x) / (wave * h) + (TAU * j) / threads));
+        to.stroke();
+      }
+    });
+    if (!canvas.isConnected) word.append(canvas);
+  };
+  let near = false;
+  let later = 0;
+  new IntersectionObserver((entries, watch) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    watch.disconnect();
+    near = true;
+    draw();
+  }, { rootMargin: "400px" }).observe(word);
+  addEventListener("resize", () => {
+    clearTimeout(later);
+    later = setTimeout(() => near && draw(), 150);
+  });
+  dark.addEventListener("change", () => near && draw());
+})();
 </script>
 
 <script type="module">
 // The page's script: it reads the three files beside it and draws them with the same rules the
 // checks use (lib.mjs, copied here by build.mjs), then keeps them fresh while the page is open.
-import { dayState, daysWithChecks, describeDay, durationText, formatUptime, overallDetail, sinceText, uptimeOf, utcDay } from "./lib.mjs";
+import { dayState, daysWithChecks, describeDay, durationText, formatUptime, lastAnswer, overallDetail, sinceText, uptimeOf, utcDay } from "./lib.mjs";
 
 const DAYS = 90;
 const root = document.documentElement;
@@ -1584,12 +1095,11 @@ const dayName = (key) => {
   return `${p.weekday}, ${p.day} ${p.month} ${p.year}`;
 };
 
-const HEADLINE = { up: "All systems normal", degraded: "Slower than usual", down: "Something is down", unknown: "No check yet" };
-const PILLS = { up: ["success", "Up"], degraded: ["warning", "Degraded"], down: ["danger", "Down"], disabled: ["neutral", "Not live yet"] };
+const HEADLINE = { up: "Everything is working", degraded: "Slower than usual", down: "Something is down", unknown: "No check yet" };
+const STATES = { up: ["success", "Up"], degraded: ["warning", "Slow"], down: ["danger", "Down"], disabled: ["neutral", "Not live yet"] };
 const STAGES = { investigating: ["warning", "Investigating"], identified: ["warning", "Identified"], monitoring: ["brand", "Monitoring"], resolved: ["success", "Resolved"] };
 
-const pill = (tone, words, live) =>
-  `<span class="pill pill-${tone} pill-settle-on${live ? " pill-live" : ""}"><span class="pill-dot" aria-hidden="true"></span>${esc(words)}</span>`;
+const stateOf = (tone, words) => `<span class="state state-${tone}">${esc(words)}</span>`;
 
 let data = { status: null, history: { version: 1, days: {} }, incidents: [] };
 
@@ -1630,69 +1140,67 @@ function renderHead() {
   if (s?.checkEveryMinutes) $("every").textContent = String(s.checkEveryMinutes);
 }
 
-function componentCard(c, index, days) {
+function componentRow(c, days) {
   const history = data.history;
   const counters = (day) => history.days?.[day]?.[c.id];
-  const [tone, words] = PILLS[c.state] ?? PILLS.disabled;
-  const head = `<div class="component-head"><div><h3 class="component-name">${esc(c.name)}</h3>${c.description ? `<p class="component-desc">${esc(c.description)}</p>` : ""}</div>${pill(tone, words, c.state !== "disabled")}</div>`;
-  if (c.state === "disabled") return `<article class="component rise" style="--delay:${index * 70}ms">${head}</article>`;
+  const [tone, words] = STATES[c.state] ?? STATES.disabled;
+  const head = `<div class="component-head"><div><h3 class="component-name">${esc(c.name)}</h3>${c.description ? `<p class="component-desc">${esc(c.description)}</p>` : ""}</div>${stateOf(tone, words)}</div>`;
+  if (c.state === "disabled") return `<article class="component">${head}</article>`;
 
   const now = lastCheck();
   const span = daysWithChecks(history, c.id, DAYS, now);
   const uptime = formatUptime(uptimeOf(history, c.id, DAYS, now));
-  const answer = c.httpStatus ? `HTTP ${c.httpStatus}` : "No answer";
-  // "answered 503" says again what HTTP 503 already says; "slow", "one attempt failed" and "timeout" add something.
-  const reason = c.error && !(c.httpStatus && c.error === `answered ${c.httpStatus}`) ? c.error : "";
-  const answerNote = [c.latencyMs != null ? `${c.latencyMs.toLocaleString("en-IN")} ms` : "", reason].filter(Boolean).join(" · ");
+  const answer = lastAnswer(c);
   const states = days.map((day) => dayState(counters(day)));
-  const bars = days.map((day, i) => `<span class="bar" data-day="${day}" data-state="${states[i]}" style="--i:${i}"></span>`).join("");
+  const bars = days.map((day, i) => `<span class="bar" data-day="${day}" data-state="${states[i]}"></span>`).join("");
   const downDays = states.filter((s) => s === "down").length;
   const slowDays = states.filter((s) => s === "degraded").length;
-  const summary = `${span} ${span === 1 ? "day" : "days"} checked, ${downDays ? `${downDays} with downtime` : "none with downtime"}${slowDays ? `, ${slowDays} degraded` : ""}`;
+  const summary = `${span} ${span === 1 ? "day" : "days"} checked, ${downDays ? `${downDays} with downtime` : "none with downtime"}${slowDays ? `, ${slowDays} slow` : ""}`;
 
-  return `<article class="component rise" style="--delay:${index * 70}ms" data-id="${esc(c.id)}" data-name="${esc(c.name)}">
+  return `<article class="component" data-id="${esc(c.id)}" data-name="${esc(c.name)}">
     ${head}
     <dl class="figures">
-      <div class="figure"><dt class="ins-label">Uptime</dt><dd class="ins-figure">${esc(uptime ?? "No data yet")}</dd>${span ? `<dd class="figure-note">over ${span} ${span === 1 ? "day" : "days"}</dd>` : ""}</div>
-      <div class="figure"><dt class="ins-label">Last answer</dt><dd class="ins-figure">${esc(answer)}</dd>${answerNote ? `<dd class="figure-note">${esc(answerNote)}</dd>` : ""}</div>
+      <div class="figure"><dt>Uptime</dt><dd class="figure-value">${esc(uptime ?? "No data yet")}</dd>${span ? `<dd class="figure-note">over ${span} ${span === 1 ? "day" : "days"}</dd>` : ""}</div>
+      <div class="figure"><dt>${esc(answer.label)}</dt><dd class="figure-value">${esc(answer.value)}</dd>${answer.note ? `<dd class="figure-note">${esc(answer.note)}</dd>` : ""}</div>
     </dl>
-    <div class="strip" tabindex="0" role="group" aria-label="${esc(`${c.name}, the last ${DAYS} days: ${summary}. The arrow keys read one day.`)}">${bars}</div>
-    <div class="strip-foot" aria-hidden="true"><span><span class="ago-90">90 days ago</span><span class="ago-60">60 days ago</span><span class="ago-30">30 days ago</span></span><span>Today</span></div>
+    <div class="days"><div class="strip" tabindex="0" role="group" aria-label="${esc(`${c.name}, the last ${DAYS} days: ${summary}. The arrow keys read one day.`)}">${bars}</div>
+    <div class="strip-foot" aria-hidden="true"><span><span class="ago-90">90 days ago</span><span class="ago-60">60 days ago</span><span class="ago-30">30 days ago</span></span><span>Today</span></div></div>
   </article>`;
 }
 
-function incidentCard(i, names) {
+function incidentRow(i, names) {
   const [tone, words] = STAGES[i.status] ?? STAGES.investigating;
-  const open = i.status !== "resolved";
   const time = `${at(i.started)} · ${i.resolved ? `lasted ${durationText(i.started, i.resolved)}` : `started ${sinceText(i.started) ?? ""}`}`;
   const tags = i.components?.length
-    ? `<ul class="incident-tags" aria-label="Affected">${i.components.map((id) => `<li class="pill pill-neutral">${esc(names[id] ?? id)}</li>`).join("")}</ul>`
+    ? `<ul class="incident-tags" aria-label="Affected">${i.components.map((id) => `<li>${esc(names[id] ?? id)}</li>`).join("")}</ul>`
     : "";
-  return `<article class="incident rise${open ? " is-open" : ""}" id="incident-${esc(i.slug)}">
-    <div class="incident-head"><h3 class="incident-title">${esc(i.title)}</h3>${pill(tone, words, open)}</div>
+  return `<article class="incident" id="incident-${esc(i.slug)}">
+    <div class="incident-head"><h3 class="incident-title">${esc(i.title)}</h3>${stateOf(tone, words)}</div>
     <p class="incident-when">${esc(time)}</p>
     ${tags}
     ${i.body ? `<div class="incident-body">${esc(i.body)}</div>` : ""}
   </article>`;
 }
 
+const panel = (rows) => `<div class="panel">${rows.join("")}</div>`;
+
 function render() {
   renderHead();
   const components = data.status?.components ?? [];
   const days = lastDays();
   $("components").innerHTML = components.length
-    ? components.map((c, i) => componentCard(c, i, days)).join("")
-    : `<p class="empty">No components have been checked yet.</p>`;
+    ? panel(components.map((c) => componentRow(c, days)))
+    : `<p class="empty">Nothing has been checked yet.</p>`;
 
   const names = Object.fromEntries(components.map((c) => [c.id, c.name]));
   const open = data.incidents.filter((i) => i.status !== "resolved");
   const past = data.incidents.filter((i) => i.status === "resolved");
   const now = $("now");
   now.hidden = open.length === 0;
-  now.innerHTML = open.map((i) => incidentCard(i, names)).join("");
+  now.innerHTML = open.length ? panel(open.map((i) => incidentRow(i, names))) : "";
   $("incidents").innerHTML = past.length
-    ? past.map((i) => incidentCard(i, names)).join("")
-    : `<p class="empty">${open.length ? "No past incidents recorded." : "No incidents recorded."}</p>`;
+    ? panel(past.map((i) => incidentRow(i, names)))
+    : `<p class="empty">${open.length ? "No earlier ones recorded." : "None recorded."}</p>`;
 }
 
 function tick() {
@@ -1778,42 +1286,6 @@ list.addEventListener("keydown", (e) => {
 });
 addEventListener("scroll", () => active && showDay(active), { passive: true });
 addEventListener("resize", hideDay);
-
-// ── Loops rest when the visitor does (the site's 12 s idle) ──
-let idle = 0;
-const wake = () => {
-  delete root.dataset.idle;
-  clearTimeout(idle);
-  idle = setTimeout(() => (root.dataset.idle = ""), 12_000);
-};
-for (const type of ["pointermove", "pointerdown", "keydown", "scroll", "wheel"]) addEventListener(type, wake, { passive: true });
-wake();
-
-// ── The footer's wordmark: it rises as the footer comes in, and a mouse drags a light across it ──
-const mark = document.querySelector(".chrome-wordmark");
-const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
-if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  if (fine && CSS.supports?.("animation-timeline: view()")) {
-    mark.dataset.reveal = "scrub";
-  } else {
-    mark.dataset.reveal = "once";
-    new IntersectionObserver((entries, io) => {
-      if (entries.some((entry) => entry.isIntersecting)) {
-        mark.dataset.revealed = "";
-        io.disconnect();
-      }
-    }, { threshold: 0.2 }).observe(mark);
-  }
-  if (fine) {
-    const foot = $("footer");
-    foot.addEventListener("pointermove", (e) => {
-      const box = mark.getBoundingClientRect();
-      mark.style.setProperty("--chrome-sweep-x", `${(((e.clientX - box.left) / box.width) * 100).toFixed(1)}%`);
-      mark.style.setProperty("--chrome-sweep-on", "1");
-    });
-    foot.addEventListener("pointerleave", () => mark.style.setProperty("--chrome-sweep-on", "0"));
-  }
-}
 
 $("year").textContent = String(new Date().getFullYear());
 data = await load();

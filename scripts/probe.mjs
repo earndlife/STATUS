@@ -49,7 +49,7 @@ async function sample(component) {
 }
 
 async function probe(component) {
-  const base = { id: component.id, name: component.name, description: component.description, url: component.url };
+  const base = { id: component.id, name: component.name, called: component.called, description: component.description, url: component.url };
   if (component.enabled === false) return { ...base, ...classify([], component) };
   const samples = [];
   for (let i = 0; i < attempts; i++) {
